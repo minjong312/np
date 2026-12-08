@@ -98,7 +98,7 @@ PC 브라우저용 웹게임. 아이스 아메리카노를 최대한 빨리 만�
 - 구조: `toss/` 폴더. 게임 코드는 루트 `index.html` 한 곳만 고침. `toss/scripts/prepare.mjs`가 빌드 때 토스용 `toss/index.html` + `toss/src/game.js`를 자동 생성(PWA 메타·importmap 제거, three.js는 npm으로 번들, `html.toss` 표시).
 - `toss/src/main.js`(SDK 3.x): 가로 고정(Screen.setOrientation), 최고 기록·소리 설정을 토스 Storage에도 저장(재접속 유지), 안드로이드 뒤로가기(확인창 닫기 > 설명 닫기 > 게임 중 그만하기 > 메뉴면 종료 확인), 종료 확인창.
 - 공통 index.html 변경: 시작 화면 '소리 켜짐/꺼짐' 버튼(`aaJangin.mute`), 백그라운드 전환 시 소리 멈춤. 토스에선 홈 화면 추가 안내 숨김, 그만하기 버튼을 닫기(X) 아래로.
-- 설정: `toss/apps-in-toss.config.ts` appName `aa-jangin`(콘솔 등록 이름과 같아야 함, 임시). 빌드 `cd toss && npm run build` → `aa-jangin.ait`.
+- 설정: `toss/apps-in-toss.config.ts` appName `coffemachine`(콘솔 등록 영문 ID, 사용자 기억 기준). 빌드 `cd toss && npm run build` → `coffemachine.ait`.
 - 확인 못 함: 실제 토스 앱 안 동작(가로 고정·뒤로가기·저장소·X 버튼과 겹침·fps). 일반 크롬에서 로딩만 확인.
 - 남은 일: 콘솔에서 앱 등록 → appName 맞추기 → API 키 발급 → `npx ait deploy` (배포 전 사용자에게 물어봄). 출시 체크리스트: https://developers-apps-in-toss.toss.im/checklist/app-game.html
 
