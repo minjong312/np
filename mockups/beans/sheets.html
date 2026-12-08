@@ -21,7 +21,7 @@
   .pricel { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; font-size: 13px; }
   .shot { border-radius: 12px; overflow: hidden; position: relative; background: #000; }
   .shot img { display: block; width: 100%; }
-  .shot .cap { position: absolute; left: 8px; bottom: 8px; background: rgba(20,16,12,.8); border-radius: 999px; padding: 3px 10px; font-size: 13px; font-weight: 600; }
+  .shot .cap { position: absolute; left: 8px; top: 8px; background: rgba(20,16,12,.8); border-radius: 999px; padding: 3px 10px; font-size: 13px; font-weight: 600; }
   .crop { height: 200px; } .crop img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
 </style>
 </head>
@@ -56,13 +56,10 @@ if (s === 'bean2') {
   </div>`;
 }
 if (s === 'paws') {
-  const P = [['retriever', '골든 리트리버'], ['shiba', '시바 (흰 양말)'], ['blackcat', '까만 고양이'], ['whitecat', '하얀 고양이'], ['cheese', '치즈냥이'], ['tabby', '고등어 고양이'], ['penguin', '펭귄 (날개)']];
-  R.innerHTML = `<h1>동물 손 — 실제 3D 장면에 붙여 본 시제품</h1><p class="sub">게임 장면에 직접 만들어 넣고 캡처함(시안 전용 코드 mockups/beans/paw.js). 위: 상점 미리보기처럼 손 가까이 · 아래: 실제 게임 시점.<br>v3: 매끈한 털(울퉁불퉁 로우폴리 X) · 짧은 팔 · 큰 털 뭉치 소매 · 둥근 발 + 발가락 볼록 3개. 크기·위치·판정은 사람 손과 같음.</p>
-  <div class="grid" style="grid-template-columns:repeat(4,1fr)">${P.map(([k, n]) => `<div class="shot crop"><img src="3d/paw-${k}-close.png"><span class="cap">${n}</span></div>`).join('')}
-    <div class="shot crop" style="display:grid;place-items:center;background:#2a2520"><p style="padding:16px">후보 더: 웰시코기 · 판다 · 곰 · 토끼 · 삼색 고양이 · 젖소 고양이(턱시도)</p></div></div>
-  <h2 style="margin-top:20px">실제 게임 시점</h2>
-  <div class="grid" style="grid-template-columns:repeat(3,1fr)">${['retriever', 'cheese', 'penguin'].map(k => `<div class="shot"><img src="3d/paw-${k}.png"><span class="cap">${P.find(p => p[0] === k)[1]}</span></div>`).join('')}</div>
-  <p style="margin-top:12px">게임 시점에선 손이 작게 보여서 귀여움은 색·실루엣 위주로 전달됨. 상점에서는 가까이 보여 주는 미리보기가 꼭 필요.</p>`;
+  const P = [['retriever', '골든 리트리버'], ['shiba', '시바'], ['cheese', '치즈냥이']];
+  R.innerHTML = `<h1>동물 손 v4 — 툰 발 + 팔 스티커</h1><p class="sub">게임과 같은 굵은 검은 외곽선 + 3단 툰 셰이딩 + 장갑 같은 둥근 발(발가락 3개, 발등 줄무늬) + 흰 털 뭉치 소매.<br>소매에 흰 테두리 다이컷 스티커(동물 얼굴)가 살짝 비스듬히 붙어 있음. 크기·위치·판정은 사람 손과 같음.</p>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr)">${P.map(([k, n]) => `<div class="shot"><img src="3d/paw5-${k}-close.png?v=5"><span class="cap">${n} · 상점 미리보기</span></div>`).join('')}</div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:14px">${P.map(([k, n]) => `<div class="shot"><img src="3d/paw5-${k}.png?v=5"><span class="cap">${n} · 게임 시점</span></div>`).join('')}</div>`;
 }
 if (s === 'led') {
   const L = [['gold', '웜 골드 (기본)'], ['white', '쿨 화이트'], ['pink', '핑크'], ['mint', '민트']];
