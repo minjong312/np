@@ -57,9 +57,9 @@ if (s === 'bean2') {
 }
 if (s === 'paws') {
   const P = [['retriever', '골든 리트리버'], ['shiba', '시바'], ['cheese', '치즈냥이']];
-  R.innerHTML = `<h1>동물 손 v6 — 팔·손목·발이 하나로 이어진 장갑 모양</h1><p class="sub">게임과 같은 굵은 검은 외곽선 + 3단 툰 셰이딩 + 공 여러 개를 붙이지 않고 한 덩어리로 이어지게. 발은 옆으로 넓은 장갑, 손목은 살짝만 잘록, 짧은 팔 끝은 둥글게. 리트리버 = 연한 크림 금색, 시바 = 흰 양말 발끝, 치즈냥이 = 흰 손목 + 팔 줄무늬. 크기·위치·판정은 사람 손과 같음.</p>
-  <div class="grid" style="grid-template-columns:repeat(3,1fr)">${P.map(([k, n]) => `<div class="shot"><img src="3d/paw7-${k}-close.png?v=5"><span class="cap">${n} · 상점 미리보기</span></div>`).join('')}</div>
-  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:14px">${P.map(([k, n]) => `<div class="shot"><img src="3d/paw7-${k}.png?v=5"><span class="cap">${n} · 게임 시점</span></div>`).join('')}</div>`;
+  R.innerHTML = `<h1>동물 손 v7 — 참고 이미지 스타일 (일러스트 손등)</h1><p class="sub">일자 팔 + 둥근 끝 + 발가락 볼록 3개, 외곽선은 털보다 진한 같은 계열 색, 거의 납작한 색. 리트리버 = 연한 크림 금색, 시바 = 흰 양말 발끝, 치즈냥이 = 한쪽 굵은 줄무늬. 크기·위치·판정은 사람 손과 같음.</p>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr)">${P.map(([k, n]) => `<div class="shot"><img src="3d/paw8-${k}-close.png?v=5"><span class="cap">${n} · 상점 미리보기</span></div>`).join('')}</div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:14px">${P.map(([k, n]) => `<div class="shot"><img src="3d/paw8-${k}.png?v=5"><span class="cap">${n} · 게임 시점</span></div>`).join('')}</div>`;
 }
 if (s === 'led') {
   const L = [['gold', '웜 골드 (기본)'], ['white', '쿨 화이트'], ['pink', '핑크'], ['mint', '민트']];
