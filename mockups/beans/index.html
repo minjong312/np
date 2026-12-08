@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>원두 · 상점 · 꾸미기 시안</title>
+<!-- 시안 전용. ?s=bean|menuA|menuB|shopA|shopB|result|items 로 화면 하나씩 그림 (헤드리스 캡처용) -->
+<style>
+  :root {
+    --c-bg: #1a1714; --c-scrim: rgba(20,16,12,.74); --c-scrim-strong: rgba(20,16,12,.86);
+    --c-surface: #fff; --c-on-surface: #1a1714; --c-text: #fff; --c-text-2: rgba(255,255,255,.75); --c-text-3: rgba(255,255,255,.55);
+    --c-line: rgba(255,255,255,.55); --c-accent: #ffd27a; --c-success: #4cd964; --c-bean: #4a2a17;
+    --fs-display: 36px; --fs-title: 22px; --fs-heading: 15px; --fs-body: 13px; --fs-small: 11px; --fs-caption: 10px;
+    --edge: 12px; --gap-s: 4px; --gap-m: 8px; --gap-l: 8px; --pad-card: 12px; --r-pill: 999px; --r-card: 16px; --hit: 48px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 844px; height: 390px; overflow: hidden; background: var(--c-bg); color: var(--c-text);
+    font-family: -apple-system, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+  body.sheet { width: 1200px; height: 720px; }
+  .scene { position: fixed; inset: 0; background: url(scene.png) center/cover; }
+  .scene.dim::after { content: ''; position: absolute; inset: 0; background: var(--c-scrim); }
+  .ov { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--gap-m); text-align: center; padding: 8px 12px; }
+  h1 { margin: 0; font-size: var(--fs-title); font-weight: 700; letter-spacing: .02em; }
+  h2 { margin: 0; font-size: var(--fs-heading); font-weight: 700; color: var(--c-text-2); }
+  p { margin: 0; font-size: var(--fs-small); color: var(--c-text-2); line-height: 1.45; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: var(--hit); padding: 0 22px; border-radius: var(--r-pill);
+    font: 600 var(--fs-body)/1.2 inherit; font-family: inherit; border: 0; }
+  .btn-primary { background: var(--c-surface); color: var(--c-on-surface); }
+  .btn-secondary { background: transparent; color: var(--c-text); border: 1px solid var(--c-line); }
+  .btn-link { background: none; color: var(--c-text-2); text-decoration: underline; padding: 0 10px; font-weight: 500; }
+  .cards { display: flex; gap: var(--gap-l); margin-top: 4px; }
+  .card { width: 120px; padding: var(--pad-card) 8px; border-radius: var(--r-card); background: #fff; color: var(--c-on-surface); display: flex; flex-direction: column; gap: 4px; }
+  .card b { font-size: var(--fs-heading); } .card small { font-size: var(--fs-caption); color: rgba(26,23,20,.6); }
+  .row { display: flex; gap: var(--gap-m); align-items: center; }
+  .num { font-variant-numeric: tabular-nums; }
+  /* 원두 아이콘: 어두운 바탕 = 금색, 흰 바탕 = 원두 갈색. 모양은 하나 */
+  .bean { width: 1em; height: 1em; flex: none; vertical-align: -0.15em; }
+  .bean .b { fill: var(--c-accent); } .bean .c { stroke: var(--c-bg); }
+  .on-white .bean .b, .card .bean .b, .item .bean .b, .btn-primary .bean .b { fill: var(--c-bean); }
+  .on-white .bean .c, .card .bean .c, .item .bean .c, .btn-primary .bean .c { stroke: #fff; }
+  /* 원두 칩: 알약, 테두리만 (보조 버튼과 같은 결) */
+  .chip { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: var(--r-pill);
+    border: 1px solid var(--c-line); font-size: var(--fs-body); font-weight: 600; }
+  .tossx { position: fixed; top: 10px; right: 12px; display: flex; gap: 0; border-radius: 999px; background: rgba(0,0,0,.35); height: 34px; align-items: center; padding: 0 12px; color: #fff; font-size: 14px; letter-spacing: 6px; }
+  .note { position: fixed; left: 0; right: 0; bottom: 0; padding: 6px 12px; font-size: 11px; color: #1a1714; background: #ffd27a; text-align: left; }
+  .note b { font-weight: 700; }
+  /* 상점 */
+  .item { position: relative; border-radius: var(--r-card); background: #fff; color: var(--c-on-surface); padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .item .thumb { width: 64px; height: 56px; display: grid; place-items: center; }
+  .item .name { font-size: var(--fs-small); font-weight: 600; }
+  .item .price { font-size: var(--fs-small); font-weight: 600; display: inline-flex; gap: 4px; align-items: center; }
+  .item.using { box-shadow: 0 0 0 3px var(--c-accent); }
+  .item .state { font-size: var(--fs-caption); color: rgba(26,23,20,.55); }
+  .item.locked { opacity: .55; }
+  .tabs { display: flex; flex-direction: column; gap: 4px; }
+  .tab { height: 40px; padding: 0 14px; border-radius: var(--r-pill); display: flex; align-items: center; font-size: var(--fs-body); font-weight: 600; color: var(--c-text-2); }
+  .tab.on { background: #fff; color: var(--c-on-surface); }
+  .tabs.h { flex-direction: row; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="bean" viewBox="0 0 24 24"><ellipse class="b" cx="12" cy="12" rx="7.2" ry="10" transform="rotate(35 12 12)"/>
+    <path class="c" d="M8.2 6.8c3 2.2 1 5.6 3.6 7.6 1.6 1.2 3.2 1.6 4 3" fill="none" stroke-width="1.8" stroke-linecap="round" transform="rotate(0 12 12)"/></symbol>
+</svg>
+<div id="root"></div>
+<script>
+const B = (s = '') => `<svg class="bean" viewBox="0 0 24 24" ${s}><ellipse class="b" cx="12" cy="12" rx="7.2" ry="10" transform="rotate(35 12 12)"/><path class="c" d="M8.2 6.8c3 2.2 1 5.6 3.6 7.6 1.6 1.2 3.2 1.6 4 3" fill="none" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+const s = new URLSearchParams(location.search).get('s') || 'bean';
+const R = document.getElementById('root');
+// 꾸미기 썸네일: 컵(홀더 색), 손목 소매, 벽 타일, LED 띠
+const cup = (sl, pat = '') => `<svg width="44" height="54" viewBox="0 0 44 54"><path d="M8 6h28l-3 44H11z" fill="#dfeff5" stroke="#111" stroke-width="2"/><rect x="6" y="2" width="32" height="6" rx="2" fill="#f4f4f4" stroke="#111" stroke-width="2"/><path d="M9.5 22h25l-1 14h-23z" fill="${sl}" stroke="#111" stroke-width="2"/>${pat}</svg>`;
+const sleeve = c => `<svg width="56" height="44" viewBox="0 0 56 44"><rect x="4" y="14" width="30" height="16" fill="${c}" stroke="#111" stroke-width="2"/><path d="M34 14h10l6 4v8l-6 4H34z" fill="#f5c9a6" stroke="#111" stroke-width="2"/></svg>`;
+const tile = (c, g) => `<svg width="60" height="44" viewBox="0 0 60 44"><rect width="60" height="44" fill="${g}"/>${[0,1,2,3].map(r=>[0,1,2].map(k=>`<rect x="${(k*22)-(r%2?11:0)+1}" y="${r*11+1}" width="20" height="9" fill="${c}"/>`).join('')).join('')}</svg>`;
+const led = c => `<svg width="60" height="44" viewBox="0 0 60 44"><rect x="2" y="14" width="56" height="10" rx="2" fill="#2c2f33" stroke="#111" stroke-width="2"/><rect x="4" y="25" width="52" height="4" fill="${c}"/><rect x="4" y="29" width="52" height="10" fill="${c}" opacity=".25"/></svg>`;
+const ITEMS = {
+  cup: [['기본 크라프트', cup('#b07a4a'), 'using'], ['화이트', cup('#f4f1ea'), 'own'], ['민트', cup('#9fd8c4'), 120], ['체크', cup('#f4f1ea', '<path d="M10 25h24M10 29h24M10 33h24M14 22v14M20 22v14M26 22v14M31 22v14" stroke="#c0392b" stroke-width="1.5"/>'), 240], ['블랙', cup('#2c2f33'), 300], ['한정 · 겨울', cup('#c94b4b', '<circle cx="22" cy="29" r="3" fill="#fff"/>'), 'lock']],
+};
+const item = ([n, th, st]) => `<div class="item ${st === 'using' ? 'using' : ''} ${st === 'lock' ? 'locked' : ''}"><div class="thumb">${th}</div><div class="name">${n}</div>${
+  st === 'using' ? '<div class="state">사용 중</div>' : st === 'own' ? '<div class="state">보유</div>' : st === 'lock' ? '<div class="state">7일 출석</div>' : `<div class="price">${B()}<span class="num">${st}</span></div>`}</div>`;
+
+const screens = {
+bean: () => { document.body.className = 'sheet'; return `
+<div style="padding:36px 48px;display:grid;grid-template-columns:1fr 1fr;gap:28px 48px">
+  <div style="grid-column:1/3"><h1 style="font-size:28px">원두 — 게임 안 화폐</h1><p style="font-size:14px;margin-top:6px">완성한 잔마다 원두를 얻어요. 아이콘은 하나, 바탕에 따라 색만 바뀝니다. 이모지 대신 직접 그린 단순한 원두 모양 (3D 장면의 원두 색 #4a2a17 + 대표색 금색 #ffd27a).</p></div>
+  <div><h2>아이콘</h2><div class="row" style="gap:28px;margin-top:14px;align-items:end">
+    <div style="text-align:center">${B('style="font-size:64px"')}<p>어두운 바탕<br>금색 (--c-accent)</p></div>
+    <div class="on-white" style="text-align:center;background:#fff;border-radius:16px;padding:12px 18px">${B('style="font-size:64px"')}<p style="color:#1a1714">흰 바탕<br>원두 갈색</p></div>
+    <div style="text-align:center">${B('style="font-size:20px"')} ${B('style="font-size:15px"')} ${B('style="font-size:11px"')}<p>20 · 15 · 11px<br>글자 크기에 맞춤</p></div></div></div>
+  <div><h2>원두 칩 (시작·상점 화면)</h2><div class="row" style="gap:14px;margin-top:14px"><span class="chip">${B()}<span class="num">1,240</span></span><span class="chip" style="border-color:var(--c-accent);color:var(--c-accent)">${B()}<span class="num">+12</span></span></div>
+    <p style="margin-top:10px">테두리 알약 = 보조 버튼과 같은 결. 숫자는 고정폭(tabular-nums).<br>얻은 순간에만 금색 테두리 + 숫자가 올라가는 0.6초 카운트.</p></div>
+  <div><h2>얻는 규칙 (시작값)</h2><p style="font-size:13px;margin-top:8px;line-height:1.7">· 완성 1잔 = 원두 3<br>· 1분 도전 결과: 잔 수 × 3, 신기록이면 +10<br>· 3잔 도전 완주 +10 · 연습은 잔당 1 (연습만 돌리는 것 방지)<br>· 결과 화면에서 <b style="color:var(--c-text)">광고 보고 2배</b> (선택, 판마다 1번)</p></div>
+  <div><h2>게임 중에는 안 보여요</h2><p style="font-size:13px;margin-top:8px;line-height:1.7">게임 화면 규칙(정보는 왼쪽 위 한 줄, 가운데 비움)을 지키려고<br>원두는 시작·결과·상점 화면에만 나옵니다. 잔을 완성할 때<br>떠오르는 "+3" 같은 글자도 넣지 않아요(동작마다 뜨는 글자 금지).</p></div>
+</div>`; },
+
+menuA: () => `<div class="scene dim"></div>
+<div class="tossx">··· ✕</div>
+<div style="position:fixed;top:10px;left:12px" class="row"><span class="chip">${B()}<span class="num">1,240</span></span><button class="btn btn-secondary" style="min-height:36px;padding:0 14px">상점</button></div>
+<div class="ov"><h1>아아 장인</h1>
+  <div class="cards"><div class="card"><b>1분 도전</b><small>최고 14잔</small></div><div class="card"><b>3잔 도전</b><small>최고 1:12.4</small></div><div class="card"><b>연습</b><small>최고 한 잔 21.0초</small></div></div>
+  <div class="row"><button class="btn btn-link">게임 설명</button></div>
+  <span class="chip" style="height:40px">${B('style="opacity:0"')}<span style="margin-left:-20px">소리 켜짐</span> <span style="width:34px;height:20px;border-radius:10px;background:#4cd964;display:inline-block;position:relative"><span style="position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff"></span></span></span>
+</div>
+<div class="note"><b>시안 A · 왼쪽 위 지갑</b> — 원두 칩 + 상점 버튼을 왼쪽 위에. 오른쪽 위는 토스 닫기(X) 자리라 비움. 게임 중 잔 수가 뜨는 자리와 같은 쪽이라 "정보는 왼쪽 위" 규칙과 맞음.</div>`,
+
+menuB: () => `<div class="scene dim"></div>
+<div class="tossx">··· ✕</div>
+<div class="ov"><span class="chip" style="height:30px;font-size:12px">${B()}<span class="num">1,240</span></span><h1>아아 장인</h1>
+  <div class="cards"><div class="card"><b>1분 도전</b><small>최고 14잔</small></div><div class="card"><b>3잔 도전</b><small>최고 1:12.4</small></div><div class="card"><b>연습</b><small>최고 한 잔 21.0초</small></div>
+    <div class="card" style="background:transparent;border:1px solid var(--c-line);color:#fff"><b>꾸미기</b><small style="color:var(--c-text-3)">컵 · 소매 · 벽 · 조명</small></div></div>
+  <div class="row"><button class="btn btn-link">게임 설명</button><button class="btn btn-link">소리 켜짐</button></div>
+</div>
+<div class="note"><b>시안 B · 4번째 카드</b> — 모드 카드 옆에 테두리 카드(보조)로 '꾸미기'. 원두는 제목 위 가운데. 한눈에 보이지만 폰 가로 폭(844)에서 카드 4장이 꽉 참.</div>`,
+
+shopA: () => `<div class="scene"></div><div style="position:fixed;inset:0;background:var(--c-scrim-strong)"></div>
+<div class="tossx">··· ✕</div>
+<div style="position:fixed;top:10px;left:12px" class="row"><button class="btn btn-secondary" style="min-height:36px;padding:0 14px">← 메뉴로</button><span class="chip">${B()}<span class="num">1,240</span></span></div>
+<div style="position:fixed;top:62px;left:12px;bottom:34px;width:120px" class="tabs"><div class="tab on">컵 홀더</div><div class="tab">손목 소매</div><div class="tab">벽 타일</div><div class="tab">조명</div></div>
+<div style="position:fixed;top:62px;left:146px;right:12px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px">${ITEMS.cup.map(item).join('')}</div>
+<div style="position:fixed;left:146px;right:12px;top:208px" class="row"><button class="btn btn-primary">${B()}<span class="num">120</span>&nbsp;민트 사기</button><button class="btn btn-secondary">광고 보고 원두 30</button><p style="margin-left:6px">하루 3번</p></div>
+<div class="note"><b>시안 A · 전체 화면 상점</b> — 진한 가림막 + 왼쪽 세로 탭 + 흰 카드 격자. 사용 중 = 금색 테두리(포커스와 같은 대표색). 주 버튼 하나(사기), 광고는 보조 버튼. 장면 변화는 착용 후에야 보임.</div>`,
+
+shopB: () => `<div class="scene"></div>
+<div class="tossx">··· ✕</div>
+<div style="position:fixed;top:10px;left:12px" class="row"><button class="btn btn-secondary" style="min-height:36px;padding:0 14px;background:rgba(20,16,12,.55)">← 메뉴로</button><span class="chip" style="background:rgba(20,16,12,.55)">${B()}<span class="num">1,240</span></span></div>
+<div style="position:fixed;left:0;right:0;bottom:0;height:200px;background:var(--c-scrim-strong);border-radius:20px 20px 0 0;padding:10px 12px 34px">
+  <div class="row" style="justify-content:space-between"><div class="tabs h"><div class="tab on" style="height:34px">컵 홀더</div><div class="tab" style="height:34px">손목 소매</div><div class="tab" style="height:34px">벽 타일</div><div class="tab" style="height:34px">조명</div></div>
+    <div class="row"><button class="btn btn-secondary" style="min-height:36px">광고 보고 원두 30</button><button class="btn btn-primary" style="min-height:36px">${B()}<span class="num">120</span>&nbsp;사기</button></div></div>
+  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:8px">${ITEMS.cup.map(item).join('').replaceAll('<div class="thumb">','<div class="thumb" style="height:44px;transform:scale(.8)">')}</div>
+</div>
+<div style="position:fixed;left:50%;top:150px;transform:translateX(-50%);padding:4px 10px;border-radius:999px;background:rgba(20,16,12,.6);font-size:11px;color:var(--c-text-2)">미리보기 · 카운터의 컵이 민트 홀더로 바뀜</div>
+<div class="note"><b>시안 B · 아래 시트 + 실제 장면 미리보기</b> (추천) — 위쪽은 진짜 3D 카운터. 아이템을 누르면 장면 속 컵·손·벽·조명이 바로 바뀌어 보임. 가로 화면 높이(390)를 반씩 나눔.</div>`,
+
+result: () => `<div class="scene dim"></div>
+<div class="tossx">··· ✕</div>
+<div class="ov"><h2>영업 종료</h2><div style="font-size:var(--fs-display);font-weight:700" class="num">14잔</div>
+  <p style="color:var(--c-accent);font-weight:700;letter-spacing:.12em">NEW RECORD</p><p>내 최고 기록: 14잔</p>
+  <span class="chip" style="border-color:var(--c-accent);color:var(--c-accent)">${B()}<span class="num">+52</span><span style="color:var(--c-text-3);font-weight:500;margin-left:4px">잔 42 · 신기록 10</span></span>
+  <div class="row"><button class="btn btn-primary">다시 하기</button><button class="btn btn-secondary">${B()}광고 보고 2배</button><button class="btn btn-secondary">메뉴로</button></div>
+</div>
+<div style="position:fixed;left:50%;bottom:36px;transform:translateX(-50%);width:320px;height:44px;border:1px dashed rgba(255,255,255,.35);border-radius:8px;display:grid;place-items:center;font-size:11px;color:var(--c-text-3)">배너 광고 자리 (결과 화면만 · 아래쪽)</div>
+<div class="note"><b>결과 화면</b> — 얻은 원두를 금색 칩으로 한 줄. 주 버튼은 그대로 '다시 하기' 하나, '광고 보고 2배'는 보조 버튼(사용자가 고를 때만). 배너는 버튼과 겹치지 않는 아래쪽.</div>`,
+
+items: () => { document.body.className = 'sheet'; const col = (t, d, arr) => `<div><h2 style="color:#fff">${t}</h2><p style="margin:4px 0 10px">${d}</p><div class="row" style="flex-wrap:wrap;gap:10px">${arr.map(([n, th, p]) => `<div class="item" style="width:96px"><div class="thumb">${th}</div><div class="name">${n}</div><div class="price">${p ? B() + '<span class="num">' + p + '</span>' : '<span class="state">기본</span>'}</div></div>`).join('')}</div></div>`;
+  return `<div style="padding:28px 40px;display:grid;grid-template-columns:1fr 1fr;gap:22px 40px">
+  <div style="grid-column:1/3"><h1 style="font-size:28px">꾸미기 — 플레이에는 영향 없음, 장면만 바뀜</h1><p style="font-size:14px;margin-top:6px">3D 장면 규칙(실제 카페 색감 + 검은 외곽선 로우폴리)을 지키는 것만 팝니다. 색·무늬만 바꾸고 모양·크기·위치·판정은 그대로라 기록 공정성 유지.</p></div>
+  ${col('컵 홀더 (가장 많이 보임)', '완성할 때마다 보이는 컵. 색 + 단순한 무늬', [['크라프트', cup('#b07a4a')], ['화이트', cup('#f4f1ea'), 80], ['민트', cup('#9fd8c4'), 120], ['체크', cup('#f4f1ea', '<path d="M10 25h24M10 29h24M10 33h24M14 22v14M20 22v14M26 22v14M31 22v14" stroke="#c0392b" stroke-width="1.5"/>'), 240], ['블랙', cup('#2c2f33'), 300]])}
+  ${col('손목 소매 (유니폼)', '화면에 늘 보이는 내 손. 소매 색만', [['화이트', sleeve('#ffffff')], ['데님', sleeve('#4a6fa5'), 150], ['스트라이프', sleeve('#f4f1ea').replace('</svg>', '<path d="M8 14v16M14 14v16M20 14v16M26 14v16" stroke="#2c4a7a" stroke-width="2"/></svg>'), 200], ['블랙', sleeve('#2c2f33'), 250]])}
+  ${col('벽 타일', '흰 서브웨이 타일의 색만', [['화이트', tile('#f6f5f1', '#d9d7d0')], ['세이지', tile('#cfdccb', '#aebcaa'), 400], ['테라코타', tile('#e3b9a0', '#c49680'), 400], ['네이비', tile('#3b4a63', '#26324a'), 600]])}
+  ${col('조명 (LED 띠)', '메뉴판 아래 LED 색', [['웜 골드', led('#ffd27a')], ['쿨 화이트', led('#eef6ff'), 300], ['핑크', led('#ffb3c7'), 300], ['민트', led('#a8f0d8'), 300]])}
+  <div style="grid-column:1/3"><p style="font-size:13px;line-height:1.7">나중 후보(보류): 원두 종류(추출되는 커피 색), 카운터 소품(화분·영수증 꽂이). <b style="color:#fff">팔지 않는 것</b>: 시간 늘리기·자동 얼음 같은 실력 대신 해 주는 것 (기록 경쟁이 무너짐).<br>가격(시작값): 한 판 1분 도전 평균 10잔 ≈ 원두 30 → 컵 홀더 1개 = 3~10판, 벽 = 13~20판.</p></div></div>`; },
+};
+R.innerHTML = screens[s]();
+</script>
+</body>
+</html>
