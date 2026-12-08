@@ -10,10 +10,18 @@
   <rect x="306" y="250" width="62" height="62" rx="8" fill="#eef8fc" stroke="#111" stroke-width="8" transform="rotate(10 337 281)"/>
   <!-- 빨대 -->
   <rect x="330" y="120" width="26" height="250" rx="10" fill="#ffd27a" stroke="#111" stroke-width="8" transform="rotate(14 343 245)"/>
-  <!-- 동물 손 -->
-  <g transform="translate(470 430) rotate(-35)">
-    <rect x="-56" y="-40" width="112" height="240" rx="56" fill="#f3a95a" stroke="#c3772c" stroke-width="12"/>
-    <path d="M-20 -30 v28 M20 -30 v28" stroke="#c3772c" stroke-width="10" stroke-linecap="round"/>
-    <path d="M-56 50 h70 M-56 80 h60 M-56 110 h70" stroke="#d27d2e" stroke-width="14"/>
+  <!-- 치즈냥이 손 (젤리 보이게) -->
+  <g transform="translate(450 450) rotate(-28) scale(1.08)">
+    <rect x="-95" y="30" width="190" height="260" rx="80" fill="#f3a95a" stroke="#c3772c" stroke-width="12"/>
+    <path d="M-95 120 q40 -14 70 0 M-95 170 q50 -14 85 0" fill="none" stroke="#d27d2e" stroke-width="16" stroke-linecap="round"/>
+    <ellipse cx="0" cy="0" rx="118" ry="108" fill="#f3a95a" stroke="#c3772c" stroke-width="12"/>
+    <ellipse cx="0" cy="34" rx="58" ry="44" fill="#ff9fb3"/><ellipse cx="0" cy="8" rx="30" ry="20" fill="#ff9fb3"/>
+    <ellipse cx="-70" cy="-30" rx="24" ry="28" fill="#ff9fb3" transform="rotate(-25 -70 -30)"/>
+    <ellipse cx="-26" cy="-62" rx="24" ry="29" fill="#ff9fb3" transform="rotate(-8 -26 -62)"/>
+    <ellipse cx="26" cy="-62" rx="24" ry="29" fill="#ff9fb3" transform="rotate(8 26 -62)"/>
+    <ellipse cx="70" cy="-30" rx="24" ry="28" fill="#ff9fb3" transform="rotate(25 70 -30)"/>
+    <ellipse cx="-14" cy="22" rx="16" ry="9" fill="#ffd0da"/>
+    <ellipse cx="-30" cy="-72" rx="8" ry="5" fill="#ffd0da"/><ellipse cx="22" cy="-72" rx="8" ry="5" fill="#ffd0da"/>
+    <ellipse cx="-75" cy="-40" rx="7" ry="5" fill="#ffd0da"/><ellipse cx="66" cy="-40" rx="7" ry="5" fill="#ffd0da"/>
   </g>
 </svg>
