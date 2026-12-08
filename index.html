@@ -174,6 +174,7 @@
   .item .st .bean { width: 13px; height: 13px; }
   .shopAct { display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-top: 8px; }
   .shopAct p { margin: 0; font-size: var(--fs-small); color: var(--c-text-2); }
+  .btn.hidden { display: none !important; }
   .shopAct .btn { min-height: 40px; }
   .soundSw:focus-visible { outline: none; box-shadow: var(--ring); }
   .soundSw svg .spk { fill: currentColor; } .soundSw svg .wave, .soundSw svg .xmark { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
@@ -253,7 +254,7 @@
   <div class="sheet">
     <div class="tabs" role="tablist"><button role="tab" data-cat="hand" aria-selected="true">손</button><button role="tab" data-cat="led" aria-selected="false">조명</button></div>
     <div class="items" id="shopItems"></div>
-    <div class="shopAct"><p id="shopMsg"></p><button class="btn btn-primary" id="shopBuy">사기</button></div>
+    <div class="shopAct"><button class="btn btn-secondary hidden" id="adBeans">광고 보고 원두 30</button><p id="shopMsg"></p><button class="btn btn-primary" id="shopBuy">사기</button></div>
   </div>
 </div>
 <div class="ov hidden" id="ovEnd">
@@ -261,6 +262,7 @@
   <div class="big" id="endCount">0잔</div>
   <p class="new" id="endNew">NEW RECORD</p>
   <p id="endInfo"></p>
+  <button class="btn btn-secondary hidden" id="adDouble">광고 보고 원두 2배</button>
   <span class="beanChip gain" id="endBeans"><svg class="bean" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-30 12 12)"><ellipse cx="12" cy="12" rx="7" ry="9.6" fill="currentColor" stroke="#111" stroke-width="1.8"/><path d="M12 3.4c-2.2 3 2.2 5.6 0 8.6s2.2 5.6 0 8.6" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></g></svg><span class="num"></span></span>
   <div class="row">
     <button class="btn btn-primary" id="againBtn">다시 하기</button>
@@ -1726,6 +1728,7 @@ function endGame() {
   // 원두: 1분 도전 잔×3(+신기록 10), 3잔 도전 잔×3(+완주 10), 연습 잔×1
   const gain = mode === 'practice' ? count : count * 3 + (mode === 'timed' ? (isNew ? 10 : 0) : count >= GOAL_CUPS ? 10 : 0);
   beans += gain; saveWallet(); updBeans();
+  lastGain = gain; $('adDouble').classList.toggle('hidden', !adOn() || gain <= 0);
   $('endBeans').style.display = gain ? '' : 'none'; $('endBeans').querySelector('.num').textContent = '+' + gain;
   $('ovEnd').classList.remove('hidden');
   SFX.ding();
@@ -1771,8 +1774,27 @@ function renderShop() {
   buy.disabled = !has && beans < shopSel.price;
   buy.innerHTML = has ? '쓰기' : BEAN_SVG + '&nbsp;' + shopSel.price + ' 사기';
   $('shopMsg').textContent = using ? '사용 중이에요' : !has && beans < shopSel.price ? `원두 ${shopSel.price - beans}개가 더 필요해요` : '';
+  $('adBeans').classList.toggle('hidden', !adOn() || adLeft() <= 0);
+  if (adOn()) $('adBeans').textContent = `광고 보고 원두 30 (오늘 ${adLeft()}번)`;
   updBeans();
 }
+// ===== 보상형 광고 (토스에서만: main.js가 window.__rewardAd 제공, 광고 ID 없으면 버튼 숨김) =====
+const adOn = () => typeof window.__rewardAd === 'function';
+const today = () => new Date().toISOString().slice(0, 10);
+const adLeft = () => { const [d, n] = (ls('aaJangin.adDay', '') || '|0').split('|'); return d === today() ? 3 - +n : 3; };
+const adUse = () => lsSet('aaJangin.adDay', today() + '|' + (4 - adLeft()));
+let lastGain = 0;
+async function watchAd(btn, onReward) {
+  btn.disabled = true;
+  let ok = false; try { if (AC && !muted) AC.suspend(); ok = await window.__rewardAd(); } catch (e) {}
+  if (AC && !muted) AC.resume();
+  btn.disabled = false;
+  if (ok) { onReward(); saveWallet(); updBeans(); SFX.ding?.(); }
+  return ok;
+}
+$('adDouble').onclick = () => watchAd($('adDouble'), () => {
+  beans += lastGain; $('endBeans').querySelector('.num').textContent = '+' + lastGain * 2; $('adDouble').classList.add('hidden'); });
+$('adBeans').onclick = () => watchAd($('adBeans'), () => { beans += 30; adUse(); renderShop(); });
 $('shopBuy').onclick = () => {
   const it = shopSel, id = it.cat + ':' + it.k;
   if (!owned.has(id)) { if (beans < it.price) return; beans -= it.price; owned.add(id); SFX.ding?.(); }

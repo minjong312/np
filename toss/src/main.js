@@ -1,7 +1,7 @@
 // 토스 인앱 연결: 가로 고정 · 기록 저장소 · 뒤로가기 · 나갈 때 확인창
-import { Screen, Storage, graniteEvent, closeView } from '@apps-in-toss/web-framework';
+import { Screen, Storage, graniteEvent, closeView, loadFullScreenAd, showFullScreenAd } from '@apps-in-toss/web-framework';
 
-const KEYS = ['aaJangin.best60', 'aaJangin.bestLap', 'aaJangin.best3', 'aaJangin.mute', 'aaJangin.hand', 'aaJangin.beans', 'aaJangin.owned', 'aaJangin.led'];
+const KEYS = ['aaJangin.best60', 'aaJangin.bestLap', 'aaJangin.best3', 'aaJangin.mute', 'aaJangin.hand', 'aaJangin.beans', 'aaJangin.owned', 'aaJangin.led', 'aaJangin.adDay'];
 const safe = async (fn) => { try { return await fn(); } catch (e) { return undefined; } };
 
 // 1) 가로 고정
@@ -14,6 +14,22 @@ for (const k of KEYS) {
 }
 const origSet = Storage.setItem && localStorage.setItem.bind(localStorage);
 if (origSet) localStorage.setItem = (k, v) => { origSet(k, v); if (KEYS.includes(k)) safe(() => Storage.setItem(k, String(v))); };
+
+// 2.5) 보상형 광고: 콘솔에서 만든 광고 그룹 ID를 넣으면 버튼이 나타남 (비어 있으면 광고 버튼 숨김)
+const AD_REWARD_ID = '';
+if (AD_REWARD_ID && loadFullScreenAd?.isSupported?.() && showFullScreenAd?.isSupported?.()) {
+  let ready = false;
+  const preload = () => { ready = false; safe(() => loadFullScreenAd({ options: { adGroupId: AD_REWARD_ID }, onEvent: e => { if (e.type === 'loaded') ready = true; }, onError: () => {} })); };
+  preload();
+  window.__rewardAd = () => new Promise(res => {
+    if (!ready) { preload(); res(false); return; }
+    let earned = false;
+    try { showFullScreenAd({ options: { adGroupId: AD_REWARD_ID },
+      onEvent: e => { if (e.type === 'userEarnedReward') earned = true;
+        if (e.type === 'dismissed' || e.type === 'failedToShow') { preload(); res(earned); } },
+      onError: () => { preload(); res(false); } }); } catch (e) { res(false); }
+  });
+}
 
 // 3) 나갈 때 확인창
 const ov = document.createElement('div');
