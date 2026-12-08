@@ -1,27 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
   <rect width="600" height="600" fill="#ffd27a"/>
-  <circle cx="300" cy="330" r="230" fill="#fff3d6"/>
-  <!-- 유리잔 -->
-  <path d="M190 200 L410 200 L385 500 Q383 520 362 520 L238 520 Q217 520 215 500 Z" fill="#eaf5f9" stroke="#111" stroke-width="12" stroke-linejoin="round"/>
-  <!-- 커피 -->
-  <path d="M207 300 L397 300 L385 500 Q383 512 362 512 L238 512 Q217 512 215 500 Z" fill="#4a2a17"/>
-  <!-- 얼음 -->
-  <rect x="232" y="262" width="62" height="62" rx="8" fill="#eef8fc" stroke="#111" stroke-width="8" transform="rotate(-12 263 293)"/>
-  <rect x="306" y="250" width="62" height="62" rx="8" fill="#eef8fc" stroke="#111" stroke-width="8" transform="rotate(10 337 281)"/>
-  <!-- 빨대 -->
-  <rect x="330" y="120" width="26" height="250" rx="10" fill="#ffd27a" stroke="#111" stroke-width="8" transform="rotate(14 343 245)"/>
-  <!-- 치즈냥이 손 (젤리 보이게) -->
-  <g transform="translate(450 450) rotate(-28) scale(1.08)">
-    <rect x="-95" y="30" width="190" height="260" rx="80" fill="#f3a95a" stroke="#c3772c" stroke-width="12"/>
-    <path d="M-95 120 q40 -14 70 0 M-95 170 q50 -14 85 0" fill="none" stroke="#d27d2e" stroke-width="16" stroke-linecap="round"/>
-    <ellipse cx="0" cy="0" rx="118" ry="108" fill="#f3a95a" stroke="#c3772c" stroke-width="12"/>
-    <ellipse cx="0" cy="34" rx="58" ry="44" fill="#ff9fb3"/><ellipse cx="0" cy="8" rx="30" ry="20" fill="#ff9fb3"/>
-    <ellipse cx="-70" cy="-30" rx="24" ry="28" fill="#ff9fb3" transform="rotate(-25 -70 -30)"/>
-    <ellipse cx="-26" cy="-62" rx="24" ry="29" fill="#ff9fb3" transform="rotate(-8 -26 -62)"/>
-    <ellipse cx="26" cy="-62" rx="24" ry="29" fill="#ff9fb3" transform="rotate(8 26 -62)"/>
-    <ellipse cx="70" cy="-30" rx="24" ry="28" fill="#ff9fb3" transform="rotate(25 70 -30)"/>
-    <ellipse cx="-14" cy="22" rx="16" ry="9" fill="#ffd0da"/>
-    <ellipse cx="-30" cy="-72" rx="8" ry="5" fill="#ffd0da"/><ellipse cx="22" cy="-72" rx="8" ry="5" fill="#ffd0da"/>
-    <ellipse cx="-75" cy="-40" rx="7" ry="5" fill="#ffd0da"/><ellipse cx="66" cy="-40" rx="7" ry="5" fill="#ffd0da"/>
-  </g>
+  <!-- 고양이 귀 컵 -->
+  <path d="M168 200 L190 100 L262 172 Z" fill="#f3a95a" stroke="#3a2418" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M432 200 L410 100 L338 172 Z" fill="#f3a95a" stroke="#3a2418" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M196 168 L204 130 L236 164 Z M404 168 L396 130 L364 164 Z" fill="#ff9fb3"/>
+  <path d="M150 190 Q150 170 170 170 L430 170 Q450 170 450 190 L420 500 Q417 530 387 530 L213 530 Q183 530 180 500 Z" fill="#eaf5f9" stroke="#3a2418" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M162 290 L438 290 L420 500 Q417 518 387 518 L213 518 Q183 518 180 500 Z" fill="#6b3d22"/>
+  <rect x="200" y="212" width="66" height="62" rx="14" fill="#fff" stroke="#3a2418" stroke-width="10" transform="rotate(-10 233 243)"/>
+  <rect x="334" y="208" width="66" height="62" rx="14" fill="#fff" stroke="#3a2418" stroke-width="10" transform="rotate(12 367 239)"/>
+  <ellipse cx="240" cy="390" rx="16" ry="20" fill="#2a160c"/><circle cx="246" cy="382" r="6" fill="#fff"/>
+  <ellipse cx="360" cy="390" rx="16" ry="20" fill="#2a160c"/><circle cx="366" cy="382" r="6" fill="#fff"/>
+  <path d="M282 418 Q291 432 300 420 Q309 432 318 418" fill="none" stroke="#2a160c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="208" cy="428" rx="26" ry="15" fill="#ff8fa8" opacity=".8"/>
+  <ellipse cx="392" cy="428" rx="26" ry="15" fill="#ff8fa8" opacity=".8"/>
 </svg>

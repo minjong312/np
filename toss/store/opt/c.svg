@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <rect width="600" height="600" fill="#ffd27a"/>
+  <path d="M170 160 Q170 140 190 140 L410 140 Q430 140 430 160 L405 460 Q402 490 372 490 L228 490 Q198 490 195 460 Z" fill="#eaf5f9" stroke="#3a2418" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M182 250 L418 250 L405 460 Q402 478 372 478 L228 478 Q198 478 195 460 Z" fill="#6b3d22"/>
+  <rect x="215" y="180" width="62" height="58" rx="14" fill="#fff" stroke="#3a2418" stroke-width="10" transform="rotate(-10 246 209)"/>
+  <rect x="325" y="175" width="62" height="58" rx="14" fill="#fff" stroke="#3a2418" stroke-width="10" transform="rotate(12 356 204)"/>
+  <rect x="296" y="50" width="32" height="190" rx="16" fill="#ff9fb3" stroke="#3a2418" stroke-width="10" transform="rotate(12 312 145)"/>
+  <ellipse cx="252" cy="350" rx="14" ry="18" fill="#2a160c"/><circle cx="257" cy="343" r="5" fill="#fff"/>
+  <ellipse cx="348" cy="350" rx="14" ry="18" fill="#2a160c"/><circle cx="353" cy="343" r="5" fill="#fff"/>
+  <path d="M286 376 Q293 388 300 378 Q307 388 314 376" fill="none" stroke="#2a160c" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="222" cy="384" rx="22" ry="13" fill="#ff8fa8" opacity=".8"/><ellipse cx="378" cy="384" rx="22" ry="13" fill="#ff8fa8" opacity=".8"/>
+  <!-- 양손 고양이 발 (컵 아래를 감싸 쥠) -->
+  <g stroke="#3a2418" stroke-width="12">
+    <ellipse cx="185" cy="470" rx="62" ry="52" fill="#f3a95a"/>
+    <ellipse cx="415" cy="470" rx="62" ry="52" fill="#f3a95a"/>
+  </g>
+  <g fill="none" stroke="#3a2418" stroke-width="9" stroke-linecap="round">
+    <path d="M168 428 v22 M200 426 v22"/><path d="M400 426 v22 M432 428 v22"/>
+  </g>
+  <path d="M135 520 Q180 560 225 520 M375 520 Q420 560 465 520" fill="none" stroke="none"/>
+</svg>

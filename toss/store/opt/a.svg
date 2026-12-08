@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <rect width="600" height="600" fill="#ffd27a"/>
+  <!-- 컵 캐릭터 -->
+  <path d="M150 190 Q150 170 170 170 L430 170 Q450 170 450 190 L420 500 Q417 530 387 530 L213 530 Q183 530 180 500 Z" fill="#eaf5f9" stroke="#3a2418" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M162 290 L438 290 L420 500 Q417 518 387 518 L213 518 Q183 518 180 500 Z" fill="#6b3d22"/>
+  <rect x="200" y="215" width="70" height="66" rx="14" fill="#fff" stroke="#3a2418" stroke-width="10" transform="rotate(-10 235 248)"/>
+  <rect x="330" y="205" width="70" height="66" rx="14" fill="#fff" stroke="#3a2418" stroke-width="10" transform="rotate(12 365 238)"/>
+  <rect x="300" y="70" width="34" height="200" rx="17" fill="#ff9fb3" stroke="#3a2418" stroke-width="10" transform="rotate(12 317 170)"/>
+  <!-- 얼굴 -->
+  <ellipse cx="240" cy="390" rx="16" ry="20" fill="#2a160c"/><circle cx="246" cy="382" r="6" fill="#fff"/>
+  <ellipse cx="360" cy="390" rx="16" ry="20" fill="#2a160c"/><circle cx="366" cy="382" r="6" fill="#fff"/>
+  <path d="M282 418 Q291 432 300 420 Q309 432 318 418" fill="none" stroke="#2a160c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="208" cy="428" rx="26" ry="15" fill="#ff8fa8" opacity=".8"/>
+  <ellipse cx="392" cy="428" rx="26" ry="15" fill="#ff8fa8" opacity=".8"/>
+</svg>
