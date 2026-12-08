@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>원두 v2 · 동물 손 · 조명 비교</title>
+<!-- 시안 전용. ?s=bean2|paws|led -->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #1a1714; color: #fff; font-family: -apple-system, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif; }
+  body { width: 1200px; padding: 28px 36px; }
+  h1 { margin: 0 0 4px; font-size: 26px; } .sub { margin: 0 0 18px; color: rgba(255,255,255,.7); font-size: 14px; line-height: 1.6; }
+  h2 { margin: 0 0 8px; font-size: 16px; }
+  p { margin: 0; color: rgba(255,255,255,.7); font-size: 13px; line-height: 1.6; }
+  .grid { display: grid; gap: 14px; }
+  .opt { border: 1px solid rgba(255,255,255,.2); border-radius: 16px; padding: 16px; }
+  .opt.rec { border-color: #ffd27a; box-shadow: 0 0 0 2px #ffd27a; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; color: #1a1714; background: #ffd27a; border-radius: 999px; padding: 2px 8px; margin-left: 6px; vertical-align: 2px; }
+  .sizes { display: flex; gap: 18px; align-items: flex-end; margin: 10px 0; }
+  .white { background: #fff; color: #1a1714; border-radius: 12px; padding: 10px 14px; display: flex; gap: 14px; align-items: flex-end; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.55); font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .pricel { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; font-size: 13px; }
+  .shot { border-radius: 12px; overflow: hidden; position: relative; background: #000; }
+  .shot img { display: block; width: 100%; }
+  .shot .cap { position: absolute; left: 8px; bottom: 8px; background: rgba(20,16,12,.8); border-radius: 999px; padding: 3px 10px; font-size: 13px; font-weight: 600; }
+  .crop { height: 200px; } .crop img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+// 원두 3안: dark = 어두운 바탕(금색), light = 흰 바탕(원두 갈색)
+const C = { gold: '#ffd27a', brown: '#4a2a17', bg: '#1a1714', white: '#fff' };
+const beans = {
+  // 1안: 통통한 타원 + 가운데 굵은 S자 홈 (바탕색으로 뚫음)
+  A: (f, cut) => `<svg viewBox="0 0 24 24"><g transform="rotate(-30 12 12)"><ellipse cx="12" cy="12" rx="7.6" ry="10.2" fill="${f}"/><path d="M12 2.6c-2.6 3.2 2.6 6.2 0 9.4s2.6 6.2 0 9.4" fill="none" stroke="${cut}" stroke-width="2.3" stroke-linecap="round"/></g></svg>`,
+  // 2안: 두 쪽으로 갈라진 원두 (반쪽 둘 사이 틈) — 작아도 원두로 읽힘
+  B: (f) => `<svg viewBox="0 0 24 24"><g transform="rotate(-30 12 12)"><path d="M11 1.9C6.6 2.4 4.2 6.8 4.2 12s2.4 9.6 6.8 10.1c-1.6-2.4-1.6-4.6 0-7.2s1.6-5 0-7.6-1.6-3.6 0-5.4z" fill="${f}"/><path d="M13 1.9c4.4.5 6.8 4.9 6.8 10.1s-2.4 9.6-6.8 10.1c1.6-2.4 1.6-4.6 0-7.2s-1.6-5 0-7.6 1.6-3.6 0-5.4z" fill="${f}"/></g></svg>`,
+  // 3안: 3D 장면처럼 검은 외곽선 + 홈 (로우폴리 느낌)
+  C: (f) => `<svg viewBox="0 0 24 24"><g transform="rotate(-30 12 12)"><ellipse cx="12" cy="12" rx="7" ry="9.6" fill="${f}" stroke="#111" stroke-width="1.8"/><path d="M12 3.4c-2.2 3 2.2 5.6 0 8.6s2.2 5.6 0 8.6" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></g></svg>`,
+};
+const ic = (svg, px) => `<span style="display:inline-block;width:${px}px;height:${px}px">${svg}</span>`;
+const s = new URLSearchParams(location.search).get('s') || 'bean2';
+const R = document.getElementById('root');
+
+if (s === 'bean2') {
+  const opt = (k, name, desc, rec) => `<div class="opt ${rec ? 'rec' : ''}"><h2>${k}안 · ${name}${rec ? '<span class="tag">추천</span>' : ''}</h2><p>${desc}</p>
+    <div class="sizes">${[64, 32, 20, 15, 11].map(px => `<div style="text-align:center">${ic(beans[k](C.gold, C.bg), px)}<p style="font-size:11px">${px}</p></div>`).join('')}</div>
+    <div class="row" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <span class="chip">${ic(beans[k](C.gold, C.bg), 18)}1,240</span>
+      <div class="white">${ic(beans[k](C.brown, C.white), 40)}<span class="pricel">${ic(beans[k](C.brown, C.white), 13)}120</span></div></div></div>`;
+  R.innerHTML = `<h1>원두 아이콘 다시 그리기 — 3안</h1><p class="sub">이전 안은 11~15px에서 원두로 안 읽혔음. 세 안 모두 같은 크기(64·32·20·15·11px)와 실제 쓰는 곳(원두 칩, 흰 카드의 가격)에서 비교.</p>
+  <div class="grid" style="grid-template-columns:1fr 1fr 1fr">
+  ${opt('A', '통통 타원 + S자 홈', '가장 흔한 원두 모양. 홈을 굵게 해서 작아도 보이게. 홈은 바탕색으로 뚫음.', false)}
+  ${opt('B', '두 쪽 원두', '홈 대신 두 쪽 사이 틈. 선이 없어 11px에서도 뭉개지지 않음. UI의 평면·조용한 결과 가장 잘 맞음.', true)}
+  ${opt('C', '검은 외곽선', '3D 장면의 검은 외곽선 로우폴리와 같은 결. 대신 화면 UI(외곽선 없음)와는 결이 다름, 작으면 검게 뭉침.', false)}
+  </div>`;
+}
+if (s === 'paws') {
+  const P = [['retriever', '골든 리트리버'], ['shiba', '시바 (흰 양말)'], ['blackcat', '까만 고양이'], ['whitecat', '하얀 고양이'], ['cheese', '치즈냥이'], ['tabby', '고등어 고양이'], ['penguin', '펭귄 (날개)']];
+  R.innerHTML = `<h1>동물 손 — 실제 3D 장면에 붙여 본 시제품</h1><p class="sub">게임 장면에 직접 만들어 넣고 캡처함(시안 전용 코드 mockups/beans/paw.js). 위: 상점 미리보기처럼 손 가까이 · 아래: 실제 게임 시점.<br>사람 손 대신 둥근 발 + 발가락 4개 + 털 팔. 고양이는 발끝에 분홍 젤리가 살짝 보임. 크기·위치·판정은 사람 손과 같음.</p>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr)">${P.map(([k, n]) => `<div class="shot crop"><img src="3d/paw-${k}-close.png"><span class="cap">${n}</span></div>`).join('')}
+    <div class="shot crop" style="display:grid;place-items:center;background:#2a2520"><p style="padding:16px">후보 더: 웰시코기 · 판다 · 곰 · 토끼 · 삼색 고양이 · 젖소 고양이(턱시도)</p></div></div>
+  <h2 style="margin-top:20px">실제 게임 시점</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr)">${['retriever', 'cheese', 'penguin'].map(k => `<div class="shot"><img src="3d/paw-${k}.png"><span class="cap">${P.find(p => p[0] === k)[1]}</span></div>`).join('')}</div>
+  <p style="margin-top:12px">게임 시점에선 손이 작게 보여서 귀여움은 색·실루엣 위주로 전달됨. 상점에서는 가까이 보여 주는 미리보기가 꼭 필요.</p>`;
+}
+if (s === 'led') {
+  const L = [['gold', '웜 골드 (기본)'], ['white', '쿨 화이트'], ['pink', '핑크'], ['mint', '민트']];
+  R.innerHTML = `<h1>조명 (LED 띠) — 실제 적용 화면</h1><p class="sub">게임 장면의 LED 띠 색 + 벽을 비추는 점광원 색만 바꿔서 캡처(밝기·위치는 그대로). 변화는 메뉴판 아래 띠와 가운데 벽 빛 번짐에서 보임.</p>
+  <div class="grid" style="grid-template-columns:1fr 1fr">${L.map(([k, n]) => `<div class="shot"><img src="3d/led-${k}.png"><span class="cap">${n}</span></div>`).join('')}</div>
+  <p style="margin-top:12px">관찰: 띠 자체는 얇아서 차이가 작고, 벽 빛 번짐이 분위기를 바꿈. 네 색 모두 구분됨: 쿨 화이트는 차갑고 밝은 카페, 핑크·민트는 분위기가 확 바뀜. 단, 빛이 가운데 한 곳에만 모여 있어 왼쪽·오른쪽 끝은 거의 그대로. 차이를 키우려면 조명 상품만 빛 번짐을 조금 더 밝게(점광원 0.5→0.8) 하는 것을 후보로.</p>`;
+}
+</script>
+</body>
+</html>
