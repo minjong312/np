@@ -30,13 +30,10 @@ function paw(h, k, face) {
   ball(g, 0.06, S.fur, 0, -0.03, 0.15, [1, 0.95, 1.9]);
   // 손목 털 뭉치 (B안이면 동물 얼굴)
   const cuff = ball(g, 0.064, face ? S.fur : S.toe, 0, -0.004, 0.05, [1.12, 0.98, 0.9]);
-  if (S.tuft && !face) [-0.05, 0, 0.05].forEach(x => ball(g, 0.022, S.tuft, x, 0.03, 0.075, [1, 0.7, 1.3], 0.004));
   // 장갑 같은 큰 발
-  ball(g, 0.07, S.top, 0, 0.004, -0.04, [1.12, 0.74, 1.0]);
+  ball(g, 0.07, S.top, 0, 0.004, -0.05, [1.12, 0.74, 1.12]); // 발가락 없이 둥근 발
   // 발가락 3개 (밝은 색, 통통)
-  [-0.034, 0, 0.034].forEach((x, i) => ball(g, 0.03, S.toe, x, 0.008 + (i === 1 ? 0.004 : 0), -0.095 + (i === 1 ? -0.006 : 0), [1, 0.8, 1], 0.005));
   // 들린 발끝 아래 분홍 젤리 (뒤에서도 보이게 발가락 끝 아래쪽에)
-  [-0.034, 0, 0.034].forEach((x, i) => ball(g, 0.012, PAD, x, -0.012, -0.12 + (i === 1 ? -0.006 : 0), [1.1, 0.7, 1], 0.003));
   // 치즈냥: 발등 줄무늬 3개
   if (S.stripe) [-0.026, 0, 0.026].forEach(x => ball(g, 0.008, S.stripe, x, 0.054, -0.03, [1, 0.35, 3.2], 0));
   // 시바: 발등 흰 양말 경계 대신 발가락만 흰색 (이미 toe), 팔 아래 흰 털
@@ -103,7 +100,7 @@ function sticker(h, k) {
 }
 
 export function apply(k, face, close) {
-  const G = window.__game; [G.rHand, G.lHand].forEach(h => { paw(h, k, false); if (face) sticker(h, k); });
+  const G = window.__game; [G.rHand, G.lHand].forEach(h => paw(h, k, false)); // 스티커 뗌 (사용자 요청)
   if (close) {
     const p = new THREE.Vector3(); G.rHand.getWorldPosition(p);
     G.camera.position.set(p.x + 0.05, p.y + 0.2, p.z + 0.36); G.camera.lookAt(p.x, p.y + 0.01, p.z - 0.03); G.camera.updateProjectionMatrix();
