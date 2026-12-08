@@ -149,6 +149,32 @@
   .handPick span { color: var(--c-text-3); font-size: var(--fs-small); margin-right: 4px; }
   .handPick button { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: transparent; color: inherit; font: inherit; font-size: var(--fs-small); cursor: pointer; }
   .handPick button[aria-checked="true"] { background: #fff; color: #1a1714; border-color: #fff; font-weight: 700; }
+  /* ===== 원두 · 상점 ===== */
+  .bean { width: 18px; height: 18px; color: var(--c-accent); flex-shrink: 0; }
+  .beanChip { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.55);
+    font-weight: 600; font-size: var(--fs-body); font-variant-numeric: tabular-nums; color: var(--c-text); }
+  .beanChip.gain { border-color: var(--c-accent); color: var(--c-accent); }
+  .wallet { position: absolute; top: max(12px, env(safe-area-inset-top)); left: max(var(--edge), env(safe-area-inset-left)); display: flex; gap: 8px; align-items: center; }
+  .wallet .btn, .shopTop .btn { min-height: 36px; padding: 0 14px; font-size: var(--fs-small); }
+  #ovShop { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: space-between; color: var(--c-text); }
+  #ovShop.hidden { display: none; }
+  .shopTop { display: flex; justify-content: space-between; align-items: center; padding: max(12px, env(safe-area-inset-top)) max(var(--edge), env(safe-area-inset-right)) 0 max(var(--edge), env(safe-area-inset-left)); }
+  .toss .shopTop { padding-right: 110px; } /* 토스 닫기(X) 자리 비움 */
+  .sheet { background: rgba(26,23,20,.92); border-radius: 18px 18px 0 0; padding: 10px max(var(--edge), env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(var(--edge), env(safe-area-inset-left)); }
+  .tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+  .tabs button { min-height: 32px; padding: 0 14px; border-radius: 999px; border: 0; background: transparent; color: var(--c-text-3); font: inherit; font-weight: 700; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: rgba(255,255,255,.14); color: var(--c-text); }
+  .items { display: flex; gap: 10px; overflow-x: auto; }
+  .item { flex: 0 0 104px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 6px; border-radius: 12px; border: 2px solid transparent;
+    background: rgba(255,255,255,.06); color: inherit; font: inherit; cursor: pointer; }
+  .item[aria-pressed="true"] { border-color: var(--c-accent); }
+  .item .sw { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(0,0,0,.35); }
+  .item .nm { font-size: var(--fs-small); font-weight: 600; }
+  .item .st { font-size: var(--fs-caption); color: var(--c-text-3); display: inline-flex; gap: 3px; align-items: center; font-variant-numeric: tabular-nums; }
+  .item .st .bean { width: 13px; height: 13px; }
+  .shopAct { display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-top: 8px; }
+  .shopAct p { margin: 0; font-size: var(--fs-small); color: var(--c-text-2); }
+  .shopAct .btn { min-height: 40px; }
   .soundSw:focus-visible { outline: none; box-shadow: var(--ring); }
   .soundSw svg .spk { fill: currentColor; } .soundSw svg .wave, .soundSw svg .xmark { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
   .soundSw .xmark { display: none; }
@@ -183,13 +209,13 @@
 <div class="tag" id="waterTag"></div>
 <div class="tag" id="grpTag0"></div><div class="tag" id="grpTag1"></div>
 <div class="ov" id="ovStart">
+  <div class="wallet"><span class="beanChip"><svg class="bean" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-30 12 12)"><ellipse cx="12" cy="12" rx="7" ry="9.6" fill="currentColor" stroke="#111" stroke-width="1.8"/><path d="M12 3.4c-2.2 3 2.2 5.6 0 8.6s2.2 5.6 0 8.6" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></g></svg><span class="num" id="beanNum">0</span></span><button class="btn btn-secondary" id="shopBtn">상점</button></div>
   <h1>아아 장인</h1>
   <div class="cards">
     <button class="btn btn-primary btn-card" id="startTimed" disabled><b>1분 도전</b><small id="bestTimed"></small></button>
     <button class="btn btn-primary btn-card" id="startThree" disabled><b>3잔 도전</b><small id="bestThree"></small></button>
     <button class="btn btn-primary btn-card" id="startPractice" disabled><b>연습</b><small id="bestPractice"></small></button>
   </div>
-  <div class="handPick" role="radiogroup" aria-label="손 모양"><span>손</span><button data-k="human">사람</button><button data-k="retriever">리트리버</button><button data-k="shiba">시바</button><button data-k="cheese">치즈냥이</button></div>
   <button class="btn btn-link" id="helpBtn">게임 설명</button>
   <button class="soundSw" role="switch" aria-checked="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="xmark" d="M16 9l6 6M22 9l-6 6"/></svg><span class="lbl">소리 켜짐</span><span class="trk"><span class="knob"></span></span></button>
   <p class="status" id="loadStatus">불러오는 중…</p>
@@ -222,11 +248,20 @@
   </div>
   <button class="soundSw" role="switch" aria-checked="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="xmark" d="M16 9l6 6M22 9l-6 6"/></svg><span class="lbl">소리 켜짐</span><span class="trk"><span class="knob"></span></span></button>
 </div>
+<div class="hidden" id="ovShop">
+  <div class="shopTop"><span class="beanChip"><svg class="bean" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-30 12 12)"><ellipse cx="12" cy="12" rx="7" ry="9.6" fill="currentColor" stroke="#111" stroke-width="1.8"/><path d="M12 3.4c-2.2 3 2.2 5.6 0 8.6s2.2 5.6 0 8.6" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></g></svg><span class="num" id="shopBeans">0</span></span><button class="btn btn-secondary" id="shopClose">닫기</button></div>
+  <div class="sheet">
+    <div class="tabs" role="tablist"><button role="tab" data-cat="hand" aria-selected="true">손</button><button role="tab" data-cat="led" aria-selected="false">조명</button></div>
+    <div class="items" id="shopItems"></div>
+    <div class="shopAct"><p id="shopMsg"></p><button class="btn btn-primary" id="shopBuy">사기</button></div>
+  </div>
+</div>
 <div class="ov hidden" id="ovEnd">
   <h2 id="endTitle">영업 종료</h2>
   <div class="big" id="endCount">0잔</div>
   <p class="new" id="endNew">NEW RECORD</p>
   <p id="endInfo"></p>
+  <span class="beanChip gain" id="endBeans"><svg class="bean" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-30 12 12)"><ellipse cx="12" cy="12" rx="7" ry="9.6" fill="currentColor" stroke="#111" stroke-width="1.8"/><path d="M12 3.4c-2.2 3 2.2 5.6 0 8.6s2.2 5.6 0 8.6" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></g></svg><span class="num"></span></span>
   <div class="row">
     <button class="btn btn-primary" id="againBtn">다시 하기</button>
     <button class="btn btn-secondary" id="menuBtn">메뉴로</button>
@@ -355,6 +390,7 @@ function hitBox(parent, w, h, d, x, y, z, tag, extra = {}) {
 }
 
 // ===== 정적 장면 =====
+let ledLight, ledStripMat;
 function buildScene() {
   scene.add(new THREE.HemisphereLight('#ffffff', '#5a5048', 1.6));
   const sun = new THREE.DirectionalLight('#fff6e6', 2.0);
@@ -362,14 +398,14 @@ function buildScene() {
   sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 });
   scene.add(sun);
-  const led = new THREE.PointLight(COL.led, 0.5, 2); led.position.set(0.8, 1.7, -0.45); scene.add(led);
+  const led = ledLight = new THREE.PointLight(COL.led, 0.5, 2); led.position.set(0.8, 1.7, -0.45); scene.add(led);
 
   const wallTex = tileTex();
   box(scene, 7, 0.02, 4, COL.floor, 0.8, -0.02, 0, { noLine: true });
   add(scene, new THREE.PlaneGeometry(7, 3), '', 0.8, 1.5, -0.75, { mat: new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.4 }), noLine: true, noShadow: true });
   add(scene, new THREE.PlaneGeometry(4, 3), '', 3.0, 1.5, 0, { ry: -Math.PI / 2, mat: new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.4 }), noLine: true, noShadow: true });
   box(scene, 4.6, 0.1, 0.35, COL.blackSoft, 0.9, 1.78, -0.58);
-  box(scene, 4.6, 0.012, 0.03, COL.led, 0.9, 1.768, -0.44, { mat: new THREE.MeshBasicMaterial({ color: COL.led }), noLine: true });
+  box(scene, 4.6, 0.012, 0.03, COL.led, 0.9, 1.768, -0.44, { mat: ledStripMat = new THREE.MeshBasicMaterial({ color: COL.led }), noLine: true });
   ['#f7e4dc', '#fbd3d8', '#f5e8d8', '#f7e4dc', '#ffd23f'].forEach((c, i) =>
     box(scene, 0.8, 0.5, 0.03, c, -0.9 + i * 0.88, 1.9, -0.42, { mat: new THREE.MeshBasicMaterial({ color: c }) }));
 
@@ -599,6 +635,28 @@ function setHandSkin(k) {
   rHandMats = ownMats(rHand);
 }
 setHandSkin(handSkin);
+// ===== 원두 · 상점 =====
+const LEDS = { gold: '#ffd27a', white: '#eef6ff', pink: '#ffb3c7', mint: '#a8f0d8' };
+const SHOP = [
+  { cat: 'hand', k: 'human', name: '사람 손', price: 0 },
+  { cat: 'hand', k: 'retriever', name: '리트리버', price: 200 },
+  { cat: 'hand', k: 'shiba', name: '시바', price: 200 },
+  { cat: 'hand', k: 'cheese', name: '치즈냥이', price: 200 },
+  { cat: 'led', k: 'gold', name: '웜 골드', price: 0 },
+  { cat: 'led', k: 'white', name: '쿨 화이트', price: 300 },
+  { cat: 'led', k: 'pink', name: '핑크', price: 300 },
+  { cat: 'led', k: 'mint', name: '민트', price: 300 },
+];
+const ls = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+let beans = +ls('aaJangin.beans', '0') || 0;
+let owned = new Set(JSON.parse(ls('aaJangin.owned', '[]')).concat(['hand:human', 'led:gold']));
+if (handSkin !== 'human') owned.add('hand:' + handSkin); // 상점 전 고른 손은 보유로 인정
+let ledSkin = ls('aaJangin.led', 'gold'); if (!LEDS[ledSkin]) ledSkin = 'gold';
+function setLed(k) { ledSkin = k; lsSet('aaJangin.led', k); const c = new THREE.Color(LEDS[k]); ledLight?.color.copy(c); ledStripMat?.color.copy(c);
+  if (ledLight) ledLight.intensity = k === 'gold' ? 0.5 : 0.8; }
+const saveWallet = () => { lsSet('aaJangin.beans', String(beans)); lsSet('aaJangin.owned', JSON.stringify([...owned])); };
+saveWallet();
 pfs.forEach(P => P.mats = ownMats(P.g));
 const setAlpha = (list, a) => list.forEach(m => { if (m.userData.base === undefined) m.userData.base = m.opacity; m.opacity = m.userData.base * a; });
 const L_REST = new V3(-0.15, TOP + 0.05, 0.32);
@@ -1665,6 +1723,10 @@ function endGame() {
       : '완성한 잔이 없어요';
   }
   $('endNew').style.display = isNew ? '' : 'none';
+  // 원두: 1분 도전 잔×3(+신기록 10), 3잔 도전 잔×3(+완주 10), 연습 잔×1
+  const gain = mode === 'practice' ? count : count * 3 + (mode === 'timed' ? (isNew ? 10 : 0) : count >= GOAL_CUPS ? 10 : 0);
+  beans += gain; saveWallet(); updBeans();
+  $('endBeans').style.display = gain ? '' : 'none'; $('endBeans').querySelector('.num').textContent = '+' + gain;
   $('ovEnd').classList.remove('hidden');
   SFX.ding();
 }
@@ -1689,9 +1751,39 @@ document.querySelectorAll('.soundSw').forEach(b => b.onclick = () => {
   initAudio(); if (muted) AC?.suspend?.(); else SFX.click?.();
   updSound(); });
 updSound();
-const updHand = () => document.querySelectorAll('.handPick button').forEach(b => { b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(b.dataset.k === handSkin)); });
-document.querySelectorAll('.handPick button').forEach(b => b.onclick = () => { setHandSkin(b.dataset.k); updHand(); SFX.click?.(); });
-updHand();
+// ===== 상점 화면 (위: 실제 장면 미리보기, 아래: 시트) =====
+const BEAN_SVG = '<svg class="bean" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-30 12 12)"><ellipse cx="12" cy="12" rx="7" ry="9.6" fill="currentColor" stroke="#111" stroke-width="1.8"/><path d="M12 3.4c-2.2 3 2.2 5.6 0 8.6s2.2 5.6 0 8.6" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></g></svg>';
+const SWATCH = { human: '#f5c9a6', retriever: '#f2d39b', shiba: '#e8913f', cheese: '#f3a95a', ...LEDS };
+let shopCat = 'hand', shopSel = null;
+const equipped = cat => cat === 'hand' ? handSkin : ledSkin;
+const updBeans = () => { $('beanNum').textContent = beans.toLocaleString(); $('shopBeans').textContent = beans.toLocaleString(); };
+function preview(it) { if (it.cat === 'hand') { if (handSkin !== it.k) { const keep = handSkin; setHandSkin(it.k); handSkin = keep; } } else { const keep = ledSkin; setLed(it.k); ledSkin = keep; } }
+function restore() { setHandSkin(handSkin); setLed(ledSkin); lsSet('aaJangin.hand', handSkin); lsSet('aaJangin.led', ledSkin); }
+function renderShop() {
+  document.querySelectorAll('#ovShop .tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.cat === shopCat)));
+  const list = SHOP.filter(it => it.cat === shopCat);
+  if (!shopSel || shopSel.cat !== shopCat) shopSel = list.find(it => it.k === equipped(shopCat));
+  $('shopItems').innerHTML = list.map(it => { const id = it.cat + ':' + it.k, st = equipped(it.cat) === it.k ? '사용 중' : owned.has(id) ? '보유' : BEAN_SVG + it.price;
+    return `<button class="item" data-k="${it.k}" aria-pressed="${it === shopSel}"><span class="sw" style="background:${SWATCH[it.k]}"></span><span class="nm">${it.name}</span><span class="st">${st}</span></button>`; }).join('');
+  $('shopItems').querySelectorAll('.item').forEach(b => b.onclick = () => { shopSel = list.find(it => it.k === b.dataset.k); preview(shopSel); SFX.click?.(); renderShop(); });
+  const id = shopSel.cat + ':' + shopSel.k, has = owned.has(id), using = equipped(shopSel.cat) === shopSel.k, buy = $('shopBuy');
+  buy.style.display = using ? 'none' : '';
+  buy.disabled = !has && beans < shopSel.price;
+  buy.innerHTML = has ? '쓰기' : BEAN_SVG + '&nbsp;' + shopSel.price + ' 사기';
+  $('shopMsg').textContent = using ? '사용 중이에요' : !has && beans < shopSel.price ? `원두 ${shopSel.price - beans}개가 더 필요해요` : '';
+  updBeans();
+}
+$('shopBuy').onclick = () => {
+  const it = shopSel, id = it.cat + ':' + it.k;
+  if (!owned.has(id)) { if (beans < it.price) return; beans -= it.price; owned.add(id); SFX.ding?.(); }
+  if (it.cat === 'hand') setHandSkin(it.k); else setLed(it.k);
+  saveWallet(); renderShop();
+};
+const openShop = on => { $('ovShop').classList.toggle('hidden', !on); $('ovStart').classList.toggle('hidden', on); if (on) { shopSel = null; renderShop(); } else { restore(); updBeans(); } };
+$('shopBtn').onclick = () => openShop(true);
+$('shopClose').onclick = () => openShop(false);
+document.querySelectorAll('#ovShop .tabs button').forEach(b => b.onclick = () => { restore(); shopCat = b.dataset.cat; shopSel = null; renderShop(); });
+setLed(ledSkin); updBeans();
 // 일시 정지: 시간·기기 타이머 모두 멈춤 (update에 dt 0)
 function pauseGame(on) {
   if (phase !== 'play') return;
