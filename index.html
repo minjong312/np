@@ -175,6 +175,24 @@
   .shopAct { display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-top: 8px; }
   .shopAct p { margin: 0; font-size: var(--fs-small); color: var(--c-text-2); }
   .btn.hidden { display: none !important; }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #ff5a4f; margin-left: 5px; vertical-align: 2px; }
+  .dot.hidden { display: none; }
+  .panel { display: flex; gap: 16px; align-items: center; min-height: 96px; text-align: left; }
+  .panel p { margin: 0; font-size: var(--fs-small); color: var(--c-text-2); line-height: 1.6; }
+  .odds { font-size: var(--fs-caption); color: var(--c-text-3); line-height: 1.6; }
+  .gres { font-size: var(--fs-heading); font-weight: 700; min-width: 150px; text-align: center; }
+  .gres.win { color: var(--c-accent); }
+  .book { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; width: 100%; }
+  .book .cell { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: var(--fs-caption); color: var(--c-text-2); }
+  .book .cell .sw { width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(0,0,0,.35); }
+  .book .cell.no .sw { background: rgba(255,255,255,.08) !important; border-style: dashed; border-color: rgba(255,255,255,.25); }
+  .book .cell.no { color: var(--c-text-3); }
+  .mis { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+  .mis .row1 { display: flex; align-items: center; gap: 12px; }
+  .mis .row1 .t { flex: 1; font-size: var(--fs-small); text-align: left; }
+  .mis .row1 .pg { font-size: var(--fs-caption); color: var(--c-text-3); font-variant-numeric: tabular-nums; }
+  .mis .btn { min-height: 34px; padding: 0 12px; font-size: var(--fs-small); }
+
   .shopAct .btn { min-height: 40px; }
   .soundSw:focus-visible { outline: none; box-shadow: var(--ring); }
   .soundSw svg .spk { fill: currentColor; } .soundSw svg .wave, .soundSw svg .xmark { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
@@ -210,7 +228,7 @@
 <div class="tag" id="waterTag"></div>
 <div class="tag" id="grpTag0"></div><div class="tag" id="grpTag1"></div>
 <div class="ov" id="ovStart">
-  <div class="wallet"><span class="beanChip"><svg class="bean" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-30 12 12)"><ellipse cx="12" cy="12" rx="7" ry="9.6" fill="currentColor" stroke="#111" stroke-width="1.8"/><path d="M12 3.4c-2.2 3 2.2 5.6 0 8.6s2.2 5.6 0 8.6" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></g></svg><span class="num" id="beanNum">0</span></span><button class="btn btn-secondary" id="shopBtn">상점</button></div>
+  <div class="wallet"><span class="beanChip"><svg class="bean" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-30 12 12)"><ellipse cx="12" cy="12" rx="7" ry="9.6" fill="currentColor" stroke="#111" stroke-width="1.8"/><path d="M12 3.4c-2.2 3 2.2 5.6 0 8.6s2.2 5.6 0 8.6" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></g></svg><span class="num" id="beanNum">0</span></span><button class="btn btn-secondary" id="shopBtn">상점</button><button class="btn btn-secondary" id="misBtn">미션<span class="dot hidden" id="misDot2"></span></button></div>
   <h1>아아 장인</h1>
   <div class="cards">
     <button class="btn btn-primary btn-card" id="startTimed" disabled><b>1분 도전</b><small id="bestTimed"></small></button>
@@ -252,7 +270,7 @@
 <div class="hidden" id="ovShop">
   <div class="shopTop"><span class="beanChip"><svg class="bean" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-30 12 12)"><ellipse cx="12" cy="12" rx="7" ry="9.6" fill="currentColor" stroke="#111" stroke-width="1.8"/><path d="M12 3.4c-2.2 3 2.2 5.6 0 8.6s2.2 5.6 0 8.6" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></g></svg><span class="num" id="shopBeans">0</span></span><button class="btn btn-secondary" id="shopClose">닫기</button></div>
   <div class="sheet">
-    <div class="tabs" role="tablist"><button role="tab" data-cat="hand" aria-selected="true">손</button><button role="tab" data-cat="led" aria-selected="false">조명</button></div>
+    <div class="tabs" role="tablist"><button role="tab" data-cat="hand" aria-selected="true">손</button><button role="tab" data-cat="led" aria-selected="false">조명</button><button role="tab" data-cat="gacha" aria-selected="false">뽑기</button><button role="tab" data-cat="book" aria-selected="false">도감</button><button role="tab" data-cat="mission" aria-selected="false">미션<span class="dot hidden" id="misDot"></span></button></div>
     <div class="items" id="shopItems"></div>
     <div class="shopAct"><button class="btn btn-secondary hidden" id="adBeans">광고 보고 원두 30</button><p id="shopMsg"></p><button class="btn btn-primary" id="shopBuy">사기</button></div>
   </div>
@@ -638,7 +656,7 @@ function setHandSkin(k) {
 }
 setHandSkin(handSkin);
 // ===== 원두 · 상점 =====
-const LEDS = { gold: '#ffd27a', white: '#eef6ff', pink: '#ffb3c7', mint: '#a8f0d8' };
+const LEDS = { gold: '#ffd27a', white: '#eef6ff', pink: '#ffb3c7', mint: '#a8f0d8', lavender: '#c9b6ff', sky: '#9fd8ff', coral: '#ff9f80', lemon: '#fff07a', rainbow: '#ff8a8a' };
 const SHOP = [
   { cat: 'hand', k: 'human', name: '사람 손', price: 0 },
   { cat: 'hand', k: 'retriever', name: '리트리버', price: 200 },
@@ -648,6 +666,12 @@ const SHOP = [
   { cat: 'led', k: 'white', name: '쿨 화이트', price: 300 },
   { cat: 'led', k: 'pink', name: '핑크', price: 300 },
   { cat: 'led', k: 'mint', name: '민트', price: 300 },
+  // 뽑기에서만 나옴 (도감)
+  { cat: 'led', k: 'lavender', name: '라벤더', price: null },
+  { cat: 'led', k: 'sky', name: '하늘', price: null },
+  { cat: 'led', k: 'coral', name: '코랄', price: null },
+  { cat: 'led', k: 'lemon', name: '레몬', price: null },
+  { cat: 'led', k: 'rainbow', name: '무지개', price: null, rare: true },
 ];
 const ls = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
@@ -655,7 +679,8 @@ let beans = +ls('aaJangin.beans', '0') || 0;
 let owned = new Set(JSON.parse(ls('aaJangin.owned', '[]')).concat(['hand:human', 'led:gold']));
 if (handSkin !== 'human') owned.add('hand:' + handSkin); // 상점 전 고른 손은 보유로 인정
 let ledSkin = ls('aaJangin.led', 'gold'); if (!LEDS[ledSkin]) ledSkin = 'gold';
-function setLed(k) { ledSkin = k; lsSet('aaJangin.led', k); const c = new THREE.Color(LEDS[k]); ledLight?.color.copy(c); ledStripMat?.color.copy(c);
+let ledAnim = false;
+function setLed(k) { ledSkin = k; ledAnim = k === 'rainbow'; lsSet('aaJangin.led', k); const c = new THREE.Color(LEDS[k]); ledLight?.color.copy(c); ledStripMat?.color.copy(c);
   if (ledLight) ledLight.intensity = k === 'gold' ? 0.5 : 0.8; }
 const saveWallet = () => { lsSet('aaJangin.beans', String(beans)); lsSet('aaJangin.owned', JSON.stringify([...owned])); };
 saveWallet();
@@ -1728,6 +1753,7 @@ function endGame() {
   // 원두: 1분 도전 잔×3(+신기록 10), 3잔 도전 잔×3(+완주 10), 연습 잔×1
   const gain = mode === 'practice' ? count : count * 3 + (mode === 'timed' ? (isNew ? 10 : 0) : count >= GOAL_CUPS ? 10 : 0);
   beans += gain; saveWallet(); updBeans();
+  trackMission(mode, count, mode === 'three' && count >= GOAL_CUPS);
   lastGain = gain; $('adDouble').classList.toggle('hidden', !adOn() || gain <= 0);
   $('endBeans').style.display = gain ? '' : 'none'; $('endBeans').querySelector('.num').textContent = '+' + gain;
   $('ovEnd').classList.remove('hidden');
@@ -1756,7 +1782,7 @@ document.querySelectorAll('.soundSw').forEach(b => b.onclick = () => {
 updSound();
 // ===== 상점 화면 (위: 실제 장면 미리보기, 아래: 시트) =====
 const BEAN_SVG = '<svg class="bean" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-30 12 12)"><ellipse cx="12" cy="12" rx="7" ry="9.6" fill="currentColor" stroke="#111" stroke-width="1.8"/><path d="M12 3.4c-2.2 3 2.2 5.6 0 8.6s2.2 5.6 0 8.6" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></g></svg>';
-const SWATCH = { human: '#f5c9a6', retriever: '#f2d39b', shiba: '#e8913f', cheese: '#f3a95a', ...LEDS };
+const SWATCH = { human: '#f5c9a6', retriever: '#f2d39b', shiba: '#e8913f', cheese: '#f3a95a', ...LEDS, rainbow: 'conic-gradient(#ff8a8a,#fff07a,#a8f0d8,#9fd8ff,#c9b6ff,#ff8a8a)' };
 let shopCat = 'hand', shopSel = null;
 const equipped = cat => cat === 'hand' ? handSkin : ledSkin;
 const updBeans = () => { $('beanNum').textContent = beans.toLocaleString(); $('shopBeans').textContent = beans.toLocaleString(); };
@@ -1764,10 +1790,14 @@ function preview(it) { if (it.cat === 'hand') { if (handSkin !== it.k) { const k
 function restore() { setHandSkin(handSkin); setLed(ledSkin); lsSet('aaJangin.hand', handSkin); lsSet('aaJangin.led', ledSkin); }
 function renderShop() {
   document.querySelectorAll('#ovShop .tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.cat === shopCat)));
-  const list = SHOP.filter(it => it.cat === shopCat);
+  const extra = shopCat === 'gacha' || shopCat === 'book' || shopCat === 'mission';
+  $('shopBuy').parentElement.style.display = extra ? 'none' : '';
+  updDots();
+  if (extra) { (shopCat === 'gacha' ? renderGacha : shopCat === 'book' ? renderBook : renderMission)(); updBeans(); return; }
+  const list = SHOP.filter(it => it.cat === shopCat && (it.price != null || owned.has(it.cat + ':' + it.k)));
   if (!shopSel || shopSel.cat !== shopCat) shopSel = list.find(it => it.k === equipped(shopCat));
-  $('shopItems').innerHTML = list.map(it => { const id = it.cat + ':' + it.k, st = equipped(it.cat) === it.k ? '사용 중' : owned.has(id) ? '보유' : BEAN_SVG + it.price;
-    return `<button class="item" data-k="${it.k}" aria-pressed="${it === shopSel}"><span class="sw" style="background:${SWATCH[it.k]}"></span><span class="nm">${it.name}</span><span class="st">${st}</span></button>`; }).join('');
+  $('shopItems').innerHTML = list.map(it => { const id = it.cat + ':' + it.k, st = equipped(it.cat) === it.k ? '사용 중' : owned.has(id) ? '보유' : BEAN_SVG + it.price; const sw = SWATCH[it.k];
+    return `<button class="item" data-k="${it.k}" aria-pressed="${it === shopSel}"><span class="sw" style="background:${sw}"></span><span class="nm">${it.name}</span><span class="st">${st}</span></button>`; }).join('');
   $('shopItems').querySelectorAll('.item').forEach(b => b.onclick = () => { shopSel = list.find(it => it.k === b.dataset.k); preview(shopSel); SFX.click?.(); renderShop(); });
   const id = shopSel.cat + ':' + shopSel.k, has = owned.has(id), using = equipped(shopSel.cat) === shopSel.k, buy = $('shopBuy');
   buy.style.display = using ? 'none' : '';
@@ -1795,6 +1825,60 @@ async function watchAd(btn, onReward) {
 $('adDouble').onclick = () => watchAd($('adDouble'), () => {
   beans += lastGain; $('endBeans').querySelector('.num').textContent = '+' + lastGain * 2; $('adDouble').classList.add('hidden'); });
 $('adBeans').onclick = () => watchAd($('adBeans'), () => { beans += 30; adUse(); renderShop(); });
+// ===== 뽑기 =====
+// 한 번 원두 60. 꽝 35% · 원두 20 30% · 원두 60 15% · 원두 200 3% · 꾸미기 17% (그중 무지개는 1/10)
+// 이미 가진 꾸미기가 나오면 원두 40으로 바꿔 줌. 기댓값 ≈ 원두 50 + 꾸미기 → 모으는 재미는 있고 상점보다 싸진 않게
+const GACHA_COST = 60;
+const ODDS = [['miss', 35], ['b20', 30], ['b60', 15], ['b200', 3], ['item', 17]];
+const COLLECT = SHOP.filter(it => it.price !== 0); // 도감: 기본 손·조명 빼고 전부
+let lastPull = null;
+function pull() {
+  let r = Math.random() * 100, out = 'miss';
+  for (const [k, w] of ODDS) { if (r < w) { out = k; break; } r -= w; }
+  if (out === 'miss') return { text: '꽝', win: false };
+  if (out[0] === 'b') { const n = +out.slice(1); beans += n; return { text: '원두 ' + n, win: n >= 60 }; }
+  const pool = COLLECT.flatMap(it => Array(it.rare ? 1 : 10).fill(it)), it = pool[Math.floor(Math.random() * pool.length)], id = it.cat + ':' + it.k;
+  if (owned.has(id)) { beans += 40; return { text: it.name + ' (중복) → 원두 40', win: false, it }; }
+  owned.add(id); return { text: (it.cat === 'hand' ? '손 ' : '조명 ') + it.name + '!', win: true, it, isNew: true };
+}
+function renderGacha() {
+  const can = beans >= GACHA_COST;
+  $('shopItems').innerHTML = `<div class="panel"><div class="gres ${lastPull?.win ? 'win' : ''}">${lastPull ? (lastPull.it ? `<span class="sw" style="display:inline-block;width:22px;height:22px;border-radius:50%;vertical-align:-4px;background:${SWATCH[lastPull.it.k]}"></span> ` : '') + lastPull.text : '뭐가 나올까요?'}</div>
+    <div><button class="btn btn-primary" id="pullBtn" ${can ? '' : 'disabled'}>${BEAN_SVG}&nbsp;${GACHA_COST} 뽑기</button>
+    <p class="odds">꽝 35% · 원두 20 30% · 원두 60 15% · 원두 200 3% · 꾸미기 17%<br>꾸미기는 뽑기 전용 조명 포함, 무지개는 아주 드물어요. 가진 것이 나오면 원두 40</p></div></div>`;
+  $('pullBtn').onclick = () => { if (beans < GACHA_COST) return; beans -= GACHA_COST; lastPull = pull(); saveWallet(); lastPull.win ? SFX.ding?.() : SFX.click?.();
+    if (lastPull.isNew) preview(lastPull.it); renderShop(); };
+}
+function renderBook() {
+  const n = COLLECT.filter(it => owned.has(it.cat + ':' + it.k)).length;
+  $('shopItems').innerHTML = `<div style="width:100%"><p class="odds" style="margin-bottom:6px">모은 것 ${n} / ${COLLECT.length}${n === COLLECT.length ? ' · 다 모았어요!' : ''}</p><div class="book">${COLLECT.map(it => { const has = owned.has(it.cat + ':' + it.k);
+    return `<div class="cell ${has ? '' : 'no'}"><span class="sw" style="background:${SWATCH[it.k]}"></span>${has ? it.name : '?'}</div>`; }).join('')}</div></div>`;
+}
+// ===== 매일 미션 (자정에 새로 시작). 받기 = 광고 한 번(광고 안 되면 그냥 받음) =====
+const MISSIONS = [
+  { k: 't3', text: '1분 도전 3판 하기', goal: 3, reward: 30 },
+  { k: 'c15', text: '아이스 아메리카노 15잔 만들기', goal: 15, reward: 30 },
+  { k: 'th1', text: '3잔 도전 완주하기', goal: 1, reward: 30 },
+];
+let mis = (() => { try { const m = JSON.parse(ls('aaJangin.mission', 'null')); if (m && m.day === today()) return m; } catch (e) {} return { day: today(), t3: 0, c15: 0, th1: 0, got: [] }; })();
+const saveMis = () => lsSet('aaJangin.mission', JSON.stringify(mis));
+const misReady = () => { if (mis.day !== today()) { mis = { day: today(), t3: 0, c15: 0, th1: 0, got: [] }; saveMis(); } return MISSIONS.filter(m => mis[m.k] >= m.goal && !mis.got.includes(m.k)).length; };
+function updDots() { const on = misReady() > 0; ['misDot', 'misDot2'].forEach(id => $(id).classList.toggle('hidden', !on)); }
+function trackMission(md, cups, done) {
+  misReady(); if (md === 'timed') mis.t3++; mis.c15 += cups; if (md === 'three' && done) mis.th1++; saveMis(); updDots();
+}
+function renderMission() {
+  misReady();
+  $('shopItems').innerHTML = `<div class="mis">${MISSIONS.map(m => { const v = Math.min(m.goal, mis[m.k]), got = mis.got.includes(m.k), ok = v >= m.goal;
+    return `<div class="row1"><span class="t">${m.text}</span><span class="pg">${v}/${m.goal}</span>${got ? '<span class="pg">받음</span>' : `<button class="btn ${ok ? 'btn-primary' : 'btn-secondary'}" data-k="${m.k}" ${ok ? '' : 'disabled'}>${BEAN_SVG}&nbsp;${m.reward} 받기</button>`}</div>`; }).join('')}
+    <p class="odds">매일 자정에 새로 시작해요${adOn() ? ' · 받을 때 광고가 한 번 나와요' : ''}</p></div>`;
+  $('shopItems').querySelectorAll('button[data-k]').forEach(b => b.onclick = async () => {
+    const m = MISSIONS.find(x => x.k === b.dataset.k); if (mis.got.includes(m.k)) return;
+    const give = () => { mis.got.push(m.k); saveMis(); beans += m.reward; saveWallet(); updBeans(); SFX.ding?.(); renderShop(); };
+    if (adOn()) { b.disabled = true; try { if (AC && !muted) AC.suspend(); await window.__rewardAd(); } catch (e) {} if (AC && !muted) AC.resume(); }
+    give(); // 광고를 못 불러와도 미션 보상은 줌 (사용자 탓 아님)
+  });
+}
 $('shopBuy').onclick = () => {
   const it = shopSel, id = it.cat + ':' + it.k;
   if (!owned.has(id)) { if (beans < it.price) return; beans -= it.price; owned.add(id); SFX.ding?.(); }
@@ -1802,7 +1886,9 @@ $('shopBuy').onclick = () => {
   saveWallet(); renderShop();
 };
 const openShop = on => { $('ovShop').classList.toggle('hidden', !on); $('ovStart').classList.toggle('hidden', on); if (on) { shopSel = null; renderShop(); } else { restore(); updBeans(); } };
-$('shopBtn').onclick = () => openShop(true);
+$('shopBtn').onclick = () => { shopCat = 'hand'; openShop(true); };
+$('misBtn').onclick = () => { shopCat = 'mission'; openShop(true); };
+updDots();
 $('shopClose').onclick = () => openShop(false);
 document.querySelectorAll('#ovShop .tabs button').forEach(b => b.onclick = () => { restore(); shopCat = b.dataset.cat; shopSel = null; renderShop(); });
 setLed(ledSkin); updBeans();
@@ -1841,6 +1927,7 @@ let last = performance.now();
 renderer.setAnimationLoop(now => {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   update(paused ? 0 : dt, now / 1000);
+  if (ledAnim && ledLight) { ledLight.color.setHSL((now / 4000) % 1, 0.8, 0.7); ledStripMat.color.copy(ledLight.color); } // 무지개 조명
   hud();
   renderer.render(scene, camera);
 });
