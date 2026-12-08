@@ -1,7 +1,7 @@
 // 토스 인앱 연결: 가로 고정 · 기록 저장소 · 뒤로가기 · 나갈 때 확인창
 import { Screen, Storage, graniteEvent, closeView } from '@apps-in-toss/web-framework';
 
-const KEYS = ['aaJangin.best60', 'aaJangin.bestLap', 'aaJangin.best3', 'aaJangin.mute'];
+const KEYS = ['aaJangin.best60', 'aaJangin.bestLap', 'aaJangin.best3', 'aaJangin.mute', 'aaJangin.hand'];
 const safe = async (fn) => { try { return await fn(); } catch (e) { return undefined; } };
 
 // 1) 가로 고정
