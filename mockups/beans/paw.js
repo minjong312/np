@@ -2,20 +2,20 @@
 import * as THREE from 'three';
 
 const SKINS = {
-  retriever: { fur: '#d29a52', tip: '#e6b877', toes: true, feather: '#e6b877' },        // 골든 리트리버: 금빛 + 아래 깃털 털
-  shiba:     { fur: '#d9853b', tip: '#f6eadb', toes: true, sock: true },                  // 시바: 주황 + 흰 양말
-  blackcat:  { fur: '#2b2b30', tip: '#3a3a41', toes: true, pad: '#f2a7b5' },              // 까만 고양이
-  whitecat:  { fur: '#f3f1ec', tip: '#ffffff', toes: true, pad: '#f2a7b5' },              // 하얀 고양이
-  cheese:    { fur: '#eb9640', tip: '#f7c784', toes: true, stripe: '#c8701f', pad: '#f2a7b5' }, // 치즈냥이: 주황 줄무늬
-  tabby:     { fur: '#8d8a84', tip: '#b9b5ad', toes: true, stripe: '#4f4c48', pad: '#f2a7b5' }, // 고등어
+  retriever: { fur: '#dba35c', tip: '#e9bd7f', cuff: '#efcc94', line: '#a8702e' },        // 골든 리트리버: 금빛 + 아래 깃털 털
+  shiba:     { fur: '#e0893e', tip: '#f8eedf', line: '#c9b69c', sock: true },                  // 시바: 주황 + 흰 양말
+  blackcat:  { fur: '#2e2e34', tip: '#3a3a41', line: '#15151a', pad: '#f2a7b5' },              // 까만 고양이
+  whitecat:  { fur: '#f6f4ef', tip: '#ffffff', line: '#c9c3b8', pad: '#f2a7b5' },              // 하얀 고양이
+  cheese:    { fur: '#f2a14e', tip: '#f7c784', line: '#b8641c', stripe: '#d07a26', cuff: '#fff4e2', pad: '#f2a7b5' }, // 치즈냥이: 주황 줄무늬
+  tabby:     { fur: '#9a968f', tip: '#b9b5ad', line: '#4f4c48', stripe: '#55524d', pad: '#f2a7b5' }, // 고등어
   penguin:   { flipper: true, fur: '#23262c', belly: '#f4f2ee' },                          // 펭귄: 날개
 };
 
 const LINE = new THREE.LineBasicMaterial({ color: '#111' });
-const part = (g, geo, color, x, y, z, s = [1, 1, 1], r = [0, 0, 0]) => {
-  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, roughness: 0.85, flatShading: true }));
+const part = (g, geo, color, x, y, z, s = [1, 1, 1], r = [0, 0, 0], soft = false) => {
+  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, roughness: 0.9, flatShading: !soft }));
   m.position.set(x, y, z); m.scale.set(...s); m.rotation.set(...r);
-  m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), LINE));
+  if (!soft) m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), LINE));
   g.add(m); return m;
 };
 
@@ -24,29 +24,29 @@ function dress(h, k) {
   h.children.forEach(c => c.visible = false);
   const g = new THREE.Group(); h.add(g);
   if (S.flipper) { // 펭귄: 납작한 날개 (위 검정, 아래 흰색)
-    part(g, new THREE.BoxGeometry(0.1, 0.03, 0.42), S.fur, 0, 0, 0.08, [1, 1, 1], [0, 0, 0]);
-    part(g, new THREE.BoxGeometry(0.08, 0.012, 0.36), S.belly, 0, -0.02, 0.09);
-    part(g, new THREE.IcosahedronGeometry(0.05, 0), S.fur, 0, 0, -0.13, [1, 0.3, 1.2]);
+    g.scale.setScalar(1.25);
+    part(g, new THREE.SphereGeometry(0.075, 24, 16), S.fur, 0, 0, 0.0, [1.0, 0.42, 1.9], [0, 0, 0], true);     // 통통한 날개
+    part(g, new THREE.SphereGeometry(0.066, 24, 16), S.belly, 0, -0.012, 0.0, [0.95, 0.34, 1.75], [0, 0, 0], true); // 아래 흰 배
     return;
   }
-  // 팔: 8각 원기둥 털 소매 + 손목 털 뭉치
-  part(g, new THREE.CylinderGeometry(0.042, 0.046, 0.26, 8), S.fur, 0, -0.025, 0.17, [1, 1, 1], [Math.PI / 2, 0, 0]);
-  part(g, new THREE.IcosahedronGeometry(0.05, 1), S.sock ? S.tip : S.fur, 0, -0.012, 0.05, [1.05, 0.9, 0.75]);
-  // 발: 둥근 발 + 큼직한 발가락 4개 (위에서 보이게)
-  part(g, new THREE.IcosahedronGeometry(0.058, 1), S.sock ? S.tip : S.fur, 0, 0, -0.025, [1.1, 0.68, 1.05]);
-  [[-0.04, -0.07], [-0.014, -0.084], [0.014, -0.084], [0.04, -0.07]].forEach(([x, z]) =>
-    part(g, new THREE.IcosahedronGeometry(0.021, 1), S.tip, x, 0.014, z, [1, 0.8, 1]));
-  if (S.pad) [[-0.04, -0.084], [-0.014, -0.1], [0.014, -0.1], [0.04, -0.084]].forEach(([x, z]) =>
-    part(g, new THREE.IcosahedronGeometry(0.01, 1), S.pad, x, -0.004, z)); // 발끝에 살짝 보이는 젤리
-  if (S.stripe) [0.1, 0.16, 0.22, 0.28].forEach(z => part(g, new THREE.CylinderGeometry(0.0455, 0.0465, 0.018, 8), S.stripe, 0, -0.025, z, [1, 1, 1], [Math.PI / 2, 0, 0])); // 팔을 두르는 띠
-  if (S.feather) [0.09, 0.15, 0.21].forEach(z => part(g, new THREE.IcosahedronGeometry(0.03, 0), S.feather, 0, -0.07, z, [1.2, 0.8, 1.4]));
+  // v3: 만화 같은 털 발 — 매끈한 털, 짧은 팔, 큰 털 뭉치 소매, 발등 홈 2줄(발가락 3개)
+  g.scale.setScalar(1.2);
+  const SP = (r) => new THREE.SphereGeometry(r, 24, 16);
+  const soft = (geo, c, x, y, z, sc, rot) => part(g, geo, c, x, y, z, sc, rot, true);
+  soft(new THREE.CapsuleGeometry(0.05, 0.08, 8, 16), S.fur, 0, -0.02, 0.13, [1, 1, 1], [Math.PI / 2, 0, 0]);   // 짧은 팔
+  soft(SP(0.068), S.sock ? S.tip : (S.cuff || S.fur), 0, -0.006, 0.05, [1.1, 0.95, 0.75]);                      // 털 뭉치 소매
+  soft(SP(0.07), S.sock ? S.tip : S.fur, 0, 0, -0.035, [1.08, 0.7, 1.05]);                                        // 둥근 발
+  [-0.026, 0, 0.026].forEach(x => soft(SP(0.026), S.sock ? S.tip : S.fur, x, 0.004, -0.088, [1, 0.75, 1]));      // 발가락 볼록 3개
+  [-0.013, 0.013].forEach(x => soft(new THREE.CapsuleGeometry(0.0032, 0.03, 4, 8), S.line, x, 0.038, -0.083, [1, 0.5, 1], [Math.PI / 2 - 0.5, 0, 0])); // 발가락 사이 홈 (묻힘)
+  if (S.pad) soft(SP(0.016), S.pad, 0, -0.03, -0.1, [1.6, 0.6, 1]);                                               // 발끝 아래 살짝 보이는 젤리
+  if (S.stripe) [0.11, 0.15, 0.19].forEach(z => soft(new THREE.CylinderGeometry(0.0505, 0.0505, 0.014, 24), S.stripe, 0, -0.02, z, [1, 1, 1], [Math.PI / 2, 0, 0])); // 팔 줄무늬 띠
 }
 
 export function apply(k, close) {
   const G = window.__game; [G.rHand, G.lHand].forEach(h => dress(h, k));
   if (close) { // 상점 미리보기용: 오른손 가까이
     const p = new THREE.Vector3(); G.rHand.getWorldPosition(p);
-    G.camera.position.set(p.x + 0.06, p.y + 0.2, p.z + 0.34); G.camera.lookAt(p.x, p.y, p.z - 0.04);
+    G.camera.position.set(p.x + 0.07, p.y + 0.22, p.z + 0.38); G.camera.lookAt(p.x, p.y, p.z - 0.04);
     G.camera.updateProjectionMatrix(); G.camera.__lock = true;
   }
 }

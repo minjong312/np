@@ -22,7 +22,7 @@
   .shot { border-radius: 12px; overflow: hidden; position: relative; background: #000; }
   .shot img { display: block; width: 100%; }
   .shot .cap { position: absolute; left: 8px; bottom: 8px; background: rgba(20,16,12,.8); border-radius: 999px; padding: 3px 10px; font-size: 13px; font-weight: 600; }
-  .crop { height: 200px; } .crop img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
+  .crop { height: 200px; } .crop img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
 </style>
 </head>
 <body>
@@ -57,7 +57,7 @@ if (s === 'bean2') {
 }
 if (s === 'paws') {
   const P = [['retriever', '골든 리트리버'], ['shiba', '시바 (흰 양말)'], ['blackcat', '까만 고양이'], ['whitecat', '하얀 고양이'], ['cheese', '치즈냥이'], ['tabby', '고등어 고양이'], ['penguin', '펭귄 (날개)']];
-  R.innerHTML = `<h1>동물 손 — 실제 3D 장면에 붙여 본 시제품</h1><p class="sub">게임 장면에 직접 만들어 넣고 캡처함(시안 전용 코드 mockups/beans/paw.js). 위: 상점 미리보기처럼 손 가까이 · 아래: 실제 게임 시점.<br>사람 손 대신 둥근 발 + 발가락 4개 + 털 팔. 고양이는 발끝에 분홍 젤리가 살짝 보임. 크기·위치·판정은 사람 손과 같음.</p>
+  R.innerHTML = `<h1>동물 손 — 실제 3D 장면에 붙여 본 시제품</h1><p class="sub">게임 장면에 직접 만들어 넣고 캡처함(시안 전용 코드 mockups/beans/paw.js). 위: 상점 미리보기처럼 손 가까이 · 아래: 실제 게임 시점.<br>v3: 매끈한 털(울퉁불퉁 로우폴리 X) · 짧은 팔 · 큰 털 뭉치 소매 · 둥근 발 + 발가락 볼록 3개. 크기·위치·판정은 사람 손과 같음.</p>
   <div class="grid" style="grid-template-columns:repeat(4,1fr)">${P.map(([k, n]) => `<div class="shot crop"><img src="3d/paw-${k}-close.png"><span class="cap">${n}</span></div>`).join('')}
     <div class="shot crop" style="display:grid;place-items:center;background:#2a2520"><p style="padding:16px">후보 더: 웰시코기 · 판다 · 곰 · 토끼 · 삼색 고양이 · 젖소 고양이(턱시도)</p></div></div>
   <h2 style="margin-top:20px">실제 게임 시점</h2>
