@@ -136,6 +136,8 @@
   .ov .new { color: var(--c-accent); font-weight: 700; letter-spacing: 0.12em; }
   .ov .row { display: flex; gap: var(--gap-m); margin-top: var(--gap-s); }
   .ov .cards { display: flex; gap: var(--gap-l); margin-top: 8px; }
+  .toss .ov .a2hs, .toss .a2hsTip { display: none !important; } /* 토스 인앱: 홈 화면 추가 필요 없음 */
+  .toss #quit { top: calc(env(safe-area-inset-top) + 64px); } /* 토스 닫기(X) 버튼과 안 겹치게 */
   .ov .a2hs { display: none; font-size: var(--fs-caption); } .ios-browser .ov .a2hs { display: block; }
   .ov .status { font-size: var(--fs-caption); color: var(--c-text-3); }
   .ov .status.error { color: var(--c-danger); }
@@ -168,7 +170,7 @@
     <button class="btn btn-primary btn-card" id="startThree" disabled><b>3잔 도전</b><small id="bestThree"></small></button>
     <button class="btn btn-primary btn-card" id="startPractice" disabled><b>연습</b><small id="bestPractice"></small></button>
   </div>
-  <button class="btn btn-link" id="helpBtn">게임 설명</button>
+  <div class="row"><button class="btn btn-link" id="helpBtn">게임 설명</button><button class="btn btn-link" id="soundBtn">소리 켜짐</button></div>
   <p class="status" id="loadStatus">불러오는 중…</p>
   <p class="a2hs" id="a2hs">주소창 없이 하려면: 공유 → 홈 화면에 추가 → 홈 화면 아이콘으로 실행</p>
 </div>
@@ -185,7 +187,7 @@
     </ol>
     <p>원두는 결합하고 30초, 샷은 받고 1분이 지나면 못 써요. 망친 컵은 싱크대에.<br>
       컵이 2개 이상이면 컵을 클릭해 고를 수 있어요. 그룹 · 포터필터 · 샷잔은 2개씩.<br>
-      <span class="pcOnly">우클릭 = 내려놓기 · Space = 완성 · Esc = 그만하기</span><span class="touchOnly">아이폰: 공유 → 홈 화면에 추가 → 아이콘으로 실행하면 주소창 없이 전체 화면</span></p>
+      <span class="pcOnly">우클릭 = 내려놓기 · Space = 완성 · Esc = 그만하기</span><span class="touchOnly a2hsTip">아이폰: 공유 → 홈 화면에 추가 → 아이콘으로 실행하면 주소창 없이 전체 화면</span></p>
     <button class="btn btn-primary" id="helpClose">닫기</button>
   </div>
 </div>
@@ -527,8 +529,11 @@ function setStream(m, x, z, yTop, yBot) {
 
 // ===== 사운드 =====
 let AC;
+let muted = false; try { muted = localStorage.getItem('aaJangin.mute') === '1'; } catch (e) {}
+// 백그라운드로 가면 소리 즉시 멈춤, 돌아오면 다시
+document.addEventListener('visibilitychange', () => { if (!AC) return; document.hidden ? AC.suspend?.() : AC.resume?.(); });
 function tone(f, d, type = 'sine', vol = 0.12, f2) {
-  if (!AC) return;
+  if (!AC || muted) return;
   const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime;
   o.type = type; o.frequency.setValueAtTime(f, t);
   if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
@@ -536,7 +541,7 @@ function tone(f, d, type = 'sine', vol = 0.12, f2) {
   o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d);
 }
 function noise(d, vol = 0.15, freq = 2000) {
-  if (!AC) return;
+  if (!AC || muted) return;
   const n = Math.floor(AC.sampleRate * d), buf = AC.createBuffer(1, n, AC.sampleRate), data = buf.getChannelData(0);
   for (let i = 0; i < n; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / n);
   const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
@@ -1581,6 +1586,9 @@ $('startPractice').onclick = () => startGame('practice');
 const showHelp = on => { $('ovHelp').classList.toggle('hidden', !on); $('ovStart').classList.toggle('hidden', on); };
 $('helpBtn').onclick = () => showHelp(true);
 $('helpClose').onclick = () => showHelp(false);
+const updSound = () => { $('soundBtn').textContent = muted ? '소리 꺼짐' : '소리 켜짐'; };
+$('soundBtn').onclick = () => { muted = !muted; try { localStorage.setItem('aaJangin.mute', muted ? '1' : '0'); } catch (e) {} updSound(); };
+updSound();
 $('againBtn').onclick = () => startGame();
 $('menuBtn').onclick = showMenu;
 $('quit').onclick = e => { endGame(); e.currentTarget.blur(); };
@@ -1609,7 +1617,7 @@ renderer.setAnimationLoop(now => {
 });
 
 // 디버그용 (콘솔/테스트)
-window.__game = { pfs, glasses, get brews() { return brews; }, get cups() { return cups; }, get right() { return right; }, get leftHold() { return leftHold; },
+window.__game = { get phase() { return phase; }, get mode() { return mode; }, endGame, pfs, glasses, get brews() { return brews; }, get cups() { return cups; }, get right() { return right; }, get leftHold() { return leftHold; },
   startGame, complete, camera, GROUP, mouse, rHand, scoop, get gesture() { return gesture; }, pick };
 </script>
 </body>

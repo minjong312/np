@@ -1,0 +1,36 @@
+// 토스 인앱 연결: 가로 고정 · 기록 저장소 · 뒤로가기 · 나갈 때 확인창
+import { Screen, Storage, graniteEvent, closeView } from '@apps-in-toss/web-framework';
+
+const KEYS = ['aaJangin.best60', 'aaJangin.bestLap', 'aaJangin.best3', 'aaJangin.mute'];
+const safe = async (fn) => { try { return await fn(); } catch (e) { return undefined; } };
+
+// 1) 가로 고정
+safe(() => Screen.setOrientation({ type: 'landscape' }));
+
+// 2) 기록: 토스 저장소 → localStorage로 먼저 채우고, 저장할 때마다 토스 저장소에도 씀 (재접속해도 유지)
+for (const k of KEYS) {
+  const v = await safe(() => Storage.getItem(k));
+  if (v != null) try { localStorage.setItem(k, v); } catch (e) {}
+}
+const origSet = Storage.setItem && localStorage.setItem.bind(localStorage);
+if (origSet) localStorage.setItem = (k, v) => { origSet(k, v); if (KEYS.includes(k)) safe(() => Storage.setItem(k, String(v))); };
+
+// 3) 나갈 때 확인창
+const ov = document.createElement('div');
+ov.className = 'ov hidden'; ov.id = 'ovExit';
+ov.innerHTML = '<h2>게임을 종료할까요?</h2><div class="row"><button class="btn btn-primary" id="exitNo">계속하기</button><button class="btn btn-secondary" id="exitYes">종료</button></div>';
+document.body.appendChild(ov);
+const showExit = (on) => ov.classList.toggle('hidden', !on);
+ov.querySelector('#exitNo').onclick = () => showExit(false);
+ov.querySelector('#exitYes').onclick = () => { showExit(false); safe(() => Screen.setOrientation({ type: 'portrait' })); safe(() => (Screen.close ?? closeView)()); };
+
+// 4) 안드로이드 뒤로가기: 확인창 닫기 > 설명 닫기 > 게임 중이면 그만하기 > 메뉴면 종료 확인
+safe(() => graniteEvent.addEventListener('backEvent', { onEvent: () => {
+  const g = window.__game, help = document.getElementById('ovHelp');
+  if (!ov.classList.contains('hidden')) showExit(false);
+  else if (help && !help.classList.contains('hidden')) document.getElementById('helpClose').click();
+  else if (g && g.phase === 'play') g.endGame();
+  else showExit(true);
+} }));
+
+await import('./game.js');
