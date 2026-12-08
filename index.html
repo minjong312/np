@@ -122,7 +122,8 @@
   /* 터치: 오른쪽 아래 엄지 버튼. 모서리·아래쪽 목표는 12mm 이상(Hoober), 엄지 접촉 폭 약 25mm(MIT Touch Lab)
      아이폰 가로 CSS 1px ≈ 0.166mm(약 6px/mm) → 완성 150×72px(25×12mm), 내려놓기 높이 54px(9mm) */
   .touch #done { min-width: 150px; height: 72px; font-size: 18px; }
-  .touch #drop { height: 54px; min-width: 110px; font-size: var(--fs-body); bottom: calc(max(var(--edge), env(safe-area-inset-bottom)) + 82px); }
+  .touch #drop { height: 40px; min-width: 0; padding: 0 12px; font-size: var(--fs-small); background: rgba(255, 255, 255, 0.6);
+    bottom: calc(max(var(--edge), env(safe-area-inset-bottom)) + 16px); right: calc(max(var(--edge), env(safe-area-inset-right)) + 150px + var(--gap-m)); } /* 싱크대 안 가리게: 작게(54→40px) + 완성 버튼 왼쪽 같은 줄 (2026-12-08) */
 
   /* ===== 공통: 시작·설명·결과 화면 (가림막 + 가운데 정렬) ===== */
   .ov { position: fixed; inset: 0; background: var(--c-scrim); display: flex; flex-direction: column; align-items: center;
