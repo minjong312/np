@@ -112,12 +112,13 @@
   @media (max-height: 500px) { .btn-card { width: 120px; } }
 
   /* 게임 위에 떠 있는 버튼: 오른쪽 아래 완성 · 그 위 내려놓기 · 오른쪽 위 그만하기 */
-  #done, #drop, #quit { position: fixed; right: max(var(--edge), env(safe-area-inset-right)); }
+  #done, #drop, #pause { position: fixed; right: max(var(--edge), env(safe-area-inset-right)); }
   #done { bottom: max(var(--edge), env(safe-area-inset-bottom)); background: var(--c-surface-float); display: none; } /* 게임 중에만 (JS가 켬) */
   #count { display: none; }
   #drop { bottom: calc(max(var(--edge), env(safe-area-inset-bottom)) + var(--hit-min) + var(--gap-m)); display: none; background: var(--c-surface-soft); font-size: var(--fs-small); }
   .touch #drop.on { display: inline-flex; }
-  #quit { top: calc(var(--edge) - 4px); display: none; font-size: var(--fs-caption); padding: 0 12px; }
+  #pause { top: calc(var(--edge) - 4px); display: none; width: var(--hit-min); padding: 0; justify-content: center; background: var(--c-surface-soft); }
+  #pause svg { fill: var(--c-on-surface); }
   /* 터치: 오른쪽 아래 엄지 버튼. 모서리·아래쪽 목표는 12mm 이상(Hoober), 엄지 접촉 폭 약 25mm(MIT Touch Lab)
      아이폰 가로 CSS 1px ≈ 0.166mm(약 6px/mm) → 완성 150×72px(25×12mm), 내려놓기 높이 54px(9mm) */
   .touch #done { min-width: 150px; height: 72px; font-size: 18px; }
@@ -137,7 +138,20 @@
   .ov .row { display: flex; gap: var(--gap-m); margin-top: var(--gap-s); }
   .ov .cards { display: flex; gap: var(--gap-l); margin-top: 8px; }
   .toss .ov .a2hs, .toss .a2hsTip { display: none !important; } /* 토스 인앱: 홈 화면 추가 필요 없음 */
-  .toss #quit { top: calc(env(safe-area-inset-top) + 64px); } /* 토스 닫기(X) 버튼과 안 겹치게 */
+  .toss #pause { top: calc(env(safe-area-inset-top) + 64px); } /* 토스 닫기(X) 버튼과 안 겹치게 */
+  #ovPause { z-index: 6; }
+  .ov .col { display: flex; flex-direction: column; gap: var(--gap-m); min-width: 200px; }
+  /* 소리 스위치: 아이콘(스피커 + 파동/엑스) · 글자 · 토글 막대 세 군데 모두 상태 표시 */
+  .soundSw { display: inline-flex; align-items: center; gap: 10px; min-height: var(--hit-min); padding: 0 14px; margin-top: var(--gap-s);
+    border: 1px solid var(--c-line); border-radius: var(--r-pill); background: transparent; color: var(--c-text); font-size: var(--fs-body); font-weight: 600; cursor: pointer; }
+  .soundSw:focus-visible { outline: none; box-shadow: var(--ring); }
+  .soundSw svg .spk { fill: currentColor; } .soundSw svg .wave, .soundSw svg .xmark { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .soundSw .xmark { display: none; }
+  .soundSw[aria-checked="false"] .wave { display: none; } .soundSw[aria-checked="false"] .xmark { display: inline; }
+  .soundSw[aria-checked="false"] { color: var(--c-text-3); }
+  .soundSw .trk { position: relative; width: 40px; height: 24px; border-radius: 12px; background: var(--c-success); transition: background .15s; }
+  .soundSw .knob { position: absolute; top: 3px; left: 19px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left .15s; }
+  .soundSw[aria-checked="false"] .trk { background: rgba(255, 255, 255, 0.25); } .soundSw[aria-checked="false"] .knob { left: 3px; }
   .ov .a2hs { display: none; font-size: var(--fs-caption); } .ios-browser .ov .a2hs { display: block; }
   .ov .status { font-size: var(--fs-caption); color: var(--c-text-3); }
   .ov .status.error { color: var(--c-danger); }
@@ -158,7 +172,7 @@
 <div id="sign"></div>
 <button class="btn btn-primary" id="done">완성</button>
 <button class="btn btn-primary" id="drop">내려놓기</button>
-<button class="btn btn-secondary" id="quit">그만하기</button>
+<button class="btn btn-secondary" id="pause" aria-label="일시 정지"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
 <div id="rotate">가로로 돌려 주세요</div>
 <div id="err"></div>
 <div class="tag" id="waterTag"></div>
@@ -170,7 +184,8 @@
     <button class="btn btn-primary btn-card" id="startThree" disabled><b>3잔 도전</b><small id="bestThree"></small></button>
     <button class="btn btn-primary btn-card" id="startPractice" disabled><b>연습</b><small id="bestPractice"></small></button>
   </div>
-  <div class="row"><button class="btn btn-link" id="helpBtn">게임 설명</button><button class="btn btn-link" id="soundBtn">소리 켜짐</button></div>
+  <button class="btn btn-link" id="helpBtn">게임 설명</button>
+  <button class="soundSw" role="switch" aria-checked="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="xmark" d="M16 9l6 6M22 9l-6 6"/></svg><span class="lbl">소리 켜짐</span><span class="trk"><span class="knob"></span></span></button>
   <p class="status" id="loadStatus">불러오는 중…</p>
   <p class="a2hs" id="a2hs">주소창 없이 하려면: 공유 → 홈 화면에 추가 → 홈 화면 아이콘으로 실행</p>
 </div>
@@ -187,9 +202,19 @@
     </ol>
     <p>원두는 결합하고 30초, 샷은 받고 1분이 지나면 못 써요. 망친 컵은 싱크대에.<br>
       컵이 2개 이상이면 컵을 클릭해 고를 수 있어요. 그룹 · 포터필터 · 샷잔은 2개씩.<br>
-      <span class="pcOnly">우클릭 = 내려놓기 · Space = 완성 · Esc = 그만하기</span><span class="touchOnly a2hsTip">아이폰: 공유 → 홈 화면에 추가 → 아이콘으로 실행하면 주소창 없이 전체 화면</span></p>
+      <span class="pcOnly">우클릭 = 내려놓기 · Space = 완성 · Esc = 일시 정지</span><span class="touchOnly a2hsTip">아이폰: 공유 → 홈 화면에 추가 → 아이콘으로 실행하면 주소창 없이 전체 화면</span></p>
     <button class="btn btn-primary" id="helpClose">닫기</button>
   </div>
+</div>
+<div class="ov hidden" id="ovPause">
+  <h2>일시 정지</h2>
+  <div class="col">
+    <button class="btn btn-primary" id="resumeBtn">계속하기</button>
+    <button class="btn btn-secondary" id="restartBtn">처음부터 다시</button>
+    <button class="btn btn-secondary" id="finishBtn">끝내고 기록 보기</button>
+    <button class="btn btn-secondary" id="pauseMenuBtn">메뉴로</button>
+  </div>
+  <button class="soundSw" role="switch" aria-checked="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="xmark" d="M16 9l6 6M22 9l-6 6"/></svg><span class="lbl">소리 켜짐</span><span class="trk"><span class="knob"></span></span></button>
 </div>
 <div class="ov hidden" id="ovEnd">
   <h2 id="endTitle">영업 종료</h2>
@@ -528,17 +553,22 @@ function setStream(m, x, z, yTop, yBot) {
 }
 
 // ===== 사운드 =====
-let AC;
+let AC, master;
+function initAudio() {
+  if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); master = AC.createGain(); master.connect(AC.destination); } catch (e) {} }
+  if (master) master.gain.value = muted ? 0 : 1;
+  if (AC && !muted && !document.hidden) AC.resume?.();
+}
 let muted = false; try { muted = localStorage.getItem('aaJangin.mute') === '1'; } catch (e) {}
 // 백그라운드로 가면 소리 즉시 멈춤, 돌아오면 다시
-document.addEventListener('visibilitychange', () => { if (!AC) return; document.hidden ? AC.suspend?.() : AC.resume?.(); });
+document.addEventListener('visibilitychange', () => { if (!AC) return; (document.hidden || muted) ? AC.suspend?.() : AC.resume?.(); });
 function tone(f, d, type = 'sine', vol = 0.12, f2) {
   if (!AC || muted) return;
   const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime;
   o.type = type; o.frequency.setValueAtTime(f, t);
   if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
   g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + d);
-  o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d);
+  o.connect(g).connect(master); o.start(t); o.stop(t + d);
 }
 function noise(d, vol = 0.15, freq = 2000) {
   if (!AC || muted) return;
@@ -546,7 +576,7 @@ function noise(d, vol = 0.15, freq = 2000) {
   for (let i = 0; i < n; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / n);
   const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
   s.buffer = buf; f.type = 'lowpass'; f.frequency.value = freq; g.gain.value = vol;
-  s.connect(f).connect(g).connect(AC.destination); s.start();
+  s.connect(f).connect(g).connect(master); s.start();
 }
 const SFX = {
   beep: () => tone(880, 0.4, 'square', 0.07),
@@ -694,6 +724,7 @@ function puddle(x, y, z, r, color) {
 function spillIce(pos, vel) { part(cubeGeo, cubeMat, pos, vel, { shadow: true, life: 15 }); SFX.ice(); }
 
 // ===== 게임 상태 =====
+let paused = false;
 let phase = 'ready', mode = 'timed', timeLeft = GAME_TIME, elapsed = 0, count = 0, best = 0, bestLap = 0;
 let laps = [], lapStart = 0, waterFill = null, grinding = false, started = false; // started: 첫 터치 뒤 true
 let best3 = 0; // 3잔 모드 최단 시간(초)
@@ -761,7 +792,7 @@ addEventListener('pointermove', e => {
 });
 cv.addEventListener('contextmenu', e => e.preventDefault());
 cv.addEventListener('pointerdown', e => {
-  if (phase !== 'play') return;
+  if (phase !== 'play' || paused) return;
   if (e.pointerType !== 'mouse' && activePointer !== null) return; // 두 번째 손가락 무시
   mouse.x = e.clientX; mouse.y = e.clientY; updNdc();
   started = true; // 첫 터치(클릭)부터 시간 측정
@@ -782,7 +813,7 @@ addEventListener('pointercancel', pointerEnd);
 addEventListener('blur', () => { activePointer = null; if (mouse.down) { mouse.down = false; onUp(); } });
 $('drop').addEventListener('click', e => { if (phase === 'play' && !gesture && !tamp) dropRight(); e.currentTarget.blur(); });
 document.addEventListener('gesturestart', e => e.preventDefault()); // iOS 핀치 확대 막기
-addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); complete(); } });
+addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); if (!paused) complete(); } });
 $('done').addEventListener('click', e => { complete(); e.currentTarget.blur(); });
 
 // ----- 누름 -----
@@ -1532,10 +1563,10 @@ function hud() {
 
 // ===== 흐름 =====
 function startGame(m = mode) {
-  if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
-  AC?.resume?.();
+  initAudio();
+  paused = false; $('ovPause').classList.add('hidden');
   mode = m; resetGame(); phase = 'play'; started = false;
-  $('quit').style.display = mode !== 'timed' ? 'inline-flex' : 'none';
+  $('pause').style.display = 'inline-flex';
   $('ovStart').classList.add('hidden'); $('ovHelp').classList.add('hidden'); $('ovEnd').classList.add('hidden');
 }
 function endGame() {
@@ -1543,7 +1574,7 @@ function endGame() {
   phase = 'end';
   if (gesture) { mouse.down = false; onUp(); }
   gesture = null; tamp = null; waterFill = null;
-  $('quit').style.display = 'none';
+  $('pause').style.display = 'none'; paused = false; $('ovPause').classList.add('hidden');
   let isNew = false;
   if (mode === 'timed') {
     isNew = count > best;
@@ -1574,7 +1605,7 @@ function endGame() {
 }
 function showMenu() {
   phase = 'ready'; resetGame();
-  $('quit').style.display = 'none';
+  $('pause').style.display = 'none'; paused = false; $('ovPause').classList.add('hidden');
   $('ovEnd').classList.add('hidden'); $('ovHelp').classList.add('hidden'); $('ovStart').classList.remove('hidden');
   $('bestTimed').textContent = best ? '최고 ' + best + '잔' : '기록 없음';
   $('bestThree').textContent = best3 ? '최고 ' + fmtT(best3) : '기록 없음';
@@ -1586,16 +1617,32 @@ $('startPractice').onclick = () => startGame('practice');
 const showHelp = on => { $('ovHelp').classList.toggle('hidden', !on); $('ovStart').classList.toggle('hidden', on); };
 $('helpBtn').onclick = () => showHelp(true);
 $('helpClose').onclick = () => showHelp(false);
-const updSound = () => { $('soundBtn').textContent = muted ? '소리 꺼짐' : '소리 켜짐'; };
-$('soundBtn').onclick = () => { muted = !muted; try { localStorage.setItem('aaJangin.mute', muted ? '1' : '0'); } catch (e) {} updSound(); };
+const updSound = () => document.querySelectorAll('.soundSw').forEach(b => {
+  b.setAttribute('aria-checked', String(!muted)); b.querySelector('.lbl').textContent = muted ? '소리 꺼짐' : '소리 켜짐'; });
+document.querySelectorAll('.soundSw').forEach(b => b.onclick = () => {
+  muted = !muted; try { localStorage.setItem('aaJangin.mute', muted ? '1' : '0'); } catch (e) {}
+  initAudio(); if (muted) AC?.suspend?.(); else SFX.click?.();
+  updSound(); });
 updSound();
+// 일시 정지: 시간·기기 타이머 모두 멈춤 (update에 dt 0)
+function pauseGame(on) {
+  if (phase !== 'play') return;
+  paused = on;
+  if (on && gesture) { mouse.down = false; onUp(); }
+  $('finishBtn').style.display = mode === 'timed' ? 'none' : '';
+  $('ovPause').classList.toggle('hidden', !on);
+}
+$('pause').onclick = e => { pauseGame(true); e.currentTarget.blur(); };
+$('resumeBtn').onclick = () => pauseGame(false);
+$('restartBtn').onclick = () => startGame();
+$('finishBtn').onclick = () => { paused = false; $('ovPause').classList.add('hidden'); endGame(); };
+$('pauseMenuBtn').onclick = showMenu;
 $('againBtn').onclick = () => startGame();
 $('menuBtn').onclick = showMenu;
-$('quit').onclick = e => { endGame(); e.currentTarget.blur(); };
 addEventListener('keydown', e => {
   if (e.code !== 'Escape') return;
   if (!$('ovHelp').classList.contains('hidden')) showHelp(false);
-  else if (phase === 'play' && mode !== 'timed') endGame();
+  else if (phase === 'play') pauseGame(!paused);
 });
 showMenu();
 // 준비 끝: 모드 카드 켜기 · '불러오는 중' 숨기기
@@ -1611,13 +1658,13 @@ if (window.visualViewport) visualViewport.addEventListener('resize', resize);
 let last = performance.now();
 renderer.setAnimationLoop(now => {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  update(dt, now / 1000);
+  update(paused ? 0 : dt, now / 1000);
   hud();
   renderer.render(scene, camera);
 });
 
 // 디버그용 (콘솔/테스트)
-window.__game = { get phase() { return phase; }, get mode() { return mode; }, endGame, pfs, glasses, get brews() { return brews; }, get cups() { return cups; }, get right() { return right; }, get leftHold() { return leftHold; },
+window.__game = { get phase() { return phase; }, get mode() { return mode; }, get paused() { return paused; }, pauseGame, endGame, pfs, glasses, get brews() { return brews; }, get cups() { return cups; }, get right() { return right; }, get leftHold() { return leftHold; },
   startGame, complete, camera, GROUP, mouse, rHand, scoop, get gesture() { return gesture; }, pick };
 </script>
 </body>

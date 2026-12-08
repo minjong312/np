@@ -24,12 +24,12 @@ const showExit = (on) => ov.classList.toggle('hidden', !on);
 ov.querySelector('#exitNo').onclick = () => showExit(false);
 ov.querySelector('#exitYes').onclick = () => { showExit(false); safe(() => Screen.setOrientation({ type: 'portrait' })); safe(() => (Screen.close ?? closeView)()); };
 
-// 4) 안드로이드 뒤로가기: 확인창 닫기 > 설명 닫기 > 게임 중이면 그만하기 > 메뉴면 종료 확인
+// 4) 안드로이드 뒤로가기: 확인창 닫기 > 설명 닫기 > 게임 중이면 일시 정지 켜기/끄기 > 메뉴면 종료 확인
 safe(() => graniteEvent.addEventListener('backEvent', { onEvent: () => {
   const g = window.__game, help = document.getElementById('ovHelp');
   if (!ov.classList.contains('hidden')) showExit(false);
   else if (help && !help.classList.contains('hidden')) document.getElementById('helpClose').click();
-  else if (g && g.phase === 'play') g.endGame();
+  else if (g && g.phase === 'play') g.pauseGame(!g.paused);
   else showExit(true);
 } }));
 
