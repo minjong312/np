@@ -1,6 +1,6 @@
 {
-  "name": "아아 장인",
-  "short_name": "아아 장인",
+  "name": "주말 점심 카페 알바 체험",
+  "short_name": "카페 알바 체험",
   "start_url": "./",
   "display": "fullscreen",
   "orientation": "landscape",

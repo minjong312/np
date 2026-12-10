@@ -4,7 +4,7 @@
 - 개인정보처리방침: https://minjong312.github.io/np/privacy.html
 
 ## 1. 이름 예약
-파트너 센터(partner.microsoft.com) > 앱 및 게임 > 새 제품 > **MSIX 또는 PWA 앱** > 이름 `아아 장인`
+파트너 센터(partner.microsoft.com) > 앱 및 게임 > 새 제품 > **MSIX 또는 PWA 앱** > 이름 `주말 점심 카페 알바 체험`
 (이름이 이미 쓰이고 있으면 멈추고 확인. 토스 앱 이름과 같아야 함)
 
 ## 2. 값 3개 복사
@@ -46,7 +46,7 @@ No login is required. Click a mode on the start screen to play with the mouse. R
 - 뽑기에 관한 문항이 있으면: **있음**. 게임에서 얻은 원두로만 뽑고, 현금 구매와 환전은 없음
 
 ## 6. 출시 후
-1. 게임물관리위원회(grac.or.kr)의 자체등급분류 게임물 조회에서 `아아 장인` 검색
+1. 게임물관리위원회(grac.or.kr)의 자체등급분류 게임물 조회에서 `주말 점심 카페 알바 체험` 검색
 2. 등급분류번호, 일자를 적고 MS 스토어 앱 화면(등급 표시가 보이게) 캡처
 3. 토스 콘솔 > 게임 등급분류에 스토어 주소와 함께 입력. 사업자명 `Microsoft Corporation`, 등록자명은 스토어에 보이는 게시자 이름
 
