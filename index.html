@@ -199,6 +199,34 @@
 
   .shopAct { min-height: 40px; }
   .shopAct .btn, .mis .btn, #pullBtn { min-height: 40px; display: inline-flex; flex-direction: row; align-items: center; justify-content: center; white-space: nowrap; }
+  /* ===== 랭킹보드 (시안 B: 1~3등 시상대 + 목록) ===== */
+  #rankBtn { flex-direction: row; gap: 8px; }
+  #ovRank { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; background: var(--c-scrim-strong); color: var(--c-text); box-sizing: border-box;
+    padding: max(12px, env(safe-area-inset-top)) max(var(--edge), env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(var(--edge), env(safe-area-inset-left)); }
+  #ovRank.hidden { display: none; }
+  .rkTop { width: 100%; position: relative; display: flex; justify-content: center; align-items: center; min-height: var(--hit-min); flex-shrink: 0; }
+  .rkTop .backBtn { position: absolute; left: 0; top: 0; }
+  .seg { display: flex; gap: 4px; padding: 4px; border-radius: var(--r-pill); background: rgba(255,255,255,.1); }
+  .seg button { min-height: 36px; padding: 0 18px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--c-text-2); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .seg button[aria-selected="true"] { background: var(--c-surface); color: var(--c-on-surface); }
+  .seg button:focus-visible { outline: none; box-shadow: var(--ring); }
+  .rkBody { display: flex; gap: 26px; width: 100%; max-width: 780px; flex: 1; min-height: 0; max-height: 520px; margin-top: 8px; }
+  .pod { flex: 0 1 350px; display: flex; align-items: flex-end; gap: 8px; min-width: 0; }
+  .pod .p { flex: 1 1 0; min-width: 0; text-align: center; font-size: 13px; display: flex; flex-direction: column; align-items: center; }
+  .pod svg { display: block; margin-bottom: -3px; }
+  .pod .bx { width: 100%; box-sizing: border-box; background: #2e2925; border-radius: 12px 12px 0 0; padding: 8px 4px 0; }
+  .pod .nm { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pod .bx b { display: block; font-size: 16px; color: var(--c-accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pod .no { font-size: 20px; font-weight: 800; color: var(--c-text-3); }
+  .pod .p.me .bx { box-shadow: inset 0 0 0 2px var(--c-accent); } .pod .p.me .nm { font-weight: 700; color: var(--c-accent); }
+  .rkRight { flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; }
+  .rkList { flex: 1; min-height: 0; overflow-y: auto; touch-action: pan-y; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .rkRow { display: flex; align-items: center; min-height: 36px; padding: 0 16px; font-size: 14px; font-variant-numeric: tabular-nums; box-sizing: border-box; }
+  .rkRow + .rkRow { border-top: 1px solid rgba(255,255,255,.08); }
+  .rkRow i { font-style: normal; min-width: 40px; padding-right: 8px; font-weight: 700; color: var(--c-text-3); } .rkRow span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .rkRow b { white-space: nowrap; }
+  .rkRow.mine { color: var(--c-accent); font-weight: 700; } .rkRow.mine i { color: inherit; }
+  .rkMe { min-height: 42px; margin-top: 8px; border-radius: var(--r-pill); background: var(--c-accent); color: var(--c-on-surface); font-weight: 700; flex-shrink: 0; } .rkMe i { color: inherit; }
+  .rkMsg { padding: 28px 16px; text-align: center; font-size: 14px; line-height: 1.6; color: var(--c-text-2); } .rkMsg .btn { margin-top: 10px; }
   .soundSw:focus-visible { outline: none; box-shadow: var(--ring); }
   .soundSw svg .spk { fill: currentColor; } .soundSw svg .wave, .soundSw svg .xmark { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
   .soundSw .xmark { display: none; }
@@ -243,6 +271,7 @@
   </div>
   <button class="btn btn-link" id="helpBtn">게임 설명</button>
   <button class="soundSw" role="switch" aria-checked="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="xmark" d="M16 9l6 6M22 9l-6 6"/></svg><span class="lbl">소리 켜짐</span><span class="trk"><span class="knob"></span></span></button>
+  <button class="btn btn-secondary" id="rankBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="11" width="6" height="10" rx="1.5"/><rect x="9" y="4" width="6" height="17" rx="1.5"/><rect x="16" y="14" width="6" height="7" rx="1.5"/></svg>랭킹보드</button>
   <p class="status" id="loadStatus">불러오는 중…</p>
   <p class="a2hs" id="a2hs">주소창 없이 하려면: 공유 → 홈 화면에 추가 → 홈 화면 아이콘으로 실행</p>
 </div>
@@ -270,6 +299,11 @@
     <button class="btn btn-secondary" id="pauseMenuBtn">메뉴로</button>
   </div>
   <button class="soundSw" role="switch" aria-checked="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="xmark" d="M16 9l6 6M22 9l-6 6"/></svg><span class="lbl">소리 켜짐</span><span class="trk"><span class="knob"></span></span></button>
+</div>
+<div class="hidden" id="ovRank">
+  <div class="rkTop"><button class="backBtn" id="rankClose" aria-label="랭킹보드 닫기"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="seg" role="tablist" aria-label="랭킹보드"><button role="tab" data-m="timed">1분 도전</button><button role="tab" data-m="three">3잔 도전</button><button role="tab" data-m="practice">연습</button></div></div>
+  <div class="rkBody"><div class="pod" id="rkPod"></div><div class="rkRight"><div class="rkList" id="rkList"></div><div class="rkRow rkMe" id="rkMe"></div></div></div>
 </div>
 <div class="hidden" id="ovShop">
   <div class="shopTop"><button class="backBtn" id="shopClose" aria-label="상점 닫기"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="beanChip"><svg class="bean" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-30 12 12)"><ellipse cx="12" cy="12" rx="7" ry="9.6" fill="currentColor" stroke="#111" stroke-width="1.8"/><path d="M12 3.4c-2.2 3 2.2 5.6 0 8.6s2.2 5.6 0 8.6" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></g></svg><span class="num" id="shopBeans">0</span></span></div>
@@ -920,6 +954,13 @@ let gesture = null, tamp = null, brewPress = null; // brewPress = { t, gi }
 // 스쿱: 들고(active) → 아이스빈 클릭 = 퍼기(dip) → 컵 클릭 = 붓기(pour)
 const scoop = { cubes: 0, active: false, pos: SCOOP_HOME.clone(), tilt: 0, yaw: 0, dip: null, pour: null };
 
+// 연습한 시간 누적 (초). 게임을 끝내거나 나가거나 앱을 내릴 때 아직 안 더한 만큼 더함
+let banked = 0;
+function bankPractice() {
+  if (mode !== 'practice' || elapsed <= banked) return;
+  lsSet('aaJangin.practice', ((+ls('aaJangin.practice', '0') || 0) + elapsed - banked).toFixed(1)); banked = elapsed;
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) bankPractice(); });
 function resetGame() {
   cups.slice().forEach(removeCup);
   parts.forEach(p => scene.remove(p.m)); parts = [];
@@ -928,6 +969,7 @@ function resetGame() {
   right = leftHold = gesture = tamp = brewPress = null; brews = [null, null];
   Object.assign(scoop, { active: false, cubes: 0, dip: null, pour: null }); scoop.pos.copy(SCOOP_HOME);
   glasses.forEach(gl => { Object.assign(gl, { where: 'tray', full: false, bad: null, age: 0, pour: null }); gl.pos.copy(TRAYS[gl.i]); });
+  bankPractice(); banked = 0;
   timeLeft = GAME_TIME; elapsed = 0; count = 0; laps = []; lapStart = 0; waterFill = null; grinding = false;
 }
 
@@ -1792,6 +1834,7 @@ function endGame() {
   const gain = mode === 'practice' ? count : count * 3 + (mode === 'timed' ? (isNew ? 10 : 0) : count >= GOAL_CUPS ? 10 : 0);
   beans += gain; saveWallet(); updBeans();
   trackMission(mode, count, mode === 'three' && count >= GOAL_CUPS);
+  bankPractice(); syncRank();
   lastGain = gain; $('adDouble').classList.toggle('hidden', !adOn() || gain <= 0);
   $('endBeans').style.display = gain ? '' : 'none'; $('endBeans').querySelector('.num').textContent = '+' + gain;
   $('ovEnd').classList.remove('hidden');
@@ -1957,6 +2000,77 @@ updDots();
 $('shopClose').onclick = () => openShop(false);
 document.querySelectorAll('#ovShop .tabs button').forEach(b => b.onclick = () => { restore(); shopCat = b.dataset.cat; shopSel = null; renderShop(); });
 setLed(ledSkin); updBeans();
+// ===== 랭킹보드 (Supabase 함수 2개: sync_player, get_board. 공개용 키라 코드에 있어도 됨, 표는 잠겨 있음) =====
+const RANK_URL = 'https://zxgwnkvqwutwrfykepcv.supabase.co/rest/v1/rpc/', RANK_KEY = 'sb_publishable_buBELk1xYMleDozyCrznwA_jzlLcpWP';
+let pid = ls('aaJangin.pid', ''); // 이 기기의 무작위 번호 (개인정보 아님). 랭킹에서 '나'를 찾는 데만 씀
+if (!/^[0-9a-f-]{36}$/.test(pid)) {
+  const b = crypto.getRandomValues(new Uint8Array(16)); b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128;
+  pid = [...b].map(x => x.toString(16).padStart(2, '0')).join('').replace(/(.{8})(.{4})(.{4})(.{4})(.{12})/, '$1-$2-$3-$4-$5'); lsSet('aaJangin.pid', pid);
+}
+async function rankCall(fn, body) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 8000);
+  try {
+    const r = await fetch(RANK_URL + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: RANK_KEY }, body: JSON.stringify(body), signal: c.signal });
+    if (!r.ok) throw new Error(fn + ' ' + r.status);
+    const x = await r.text(); return x ? JSON.parse(x) : null;
+  } finally { clearTimeout(t); }
+}
+// 내 최고 기록을 서버에 맞춤 (더 좋은 기록일 때만 서버가 바꿈 → 여러 번 보내도 안전)
+let syncKey = '', syncing = null;
+function syncRank() {
+  const sec = Math.floor(+ls('aaJangin.practice', '0') || 0), body = { p_id: pid, p_best60: best || null, p_best3: best3 || null, p_practice: sec }, key = JSON.stringify(body);
+  if (key === syncKey || (!best && !best3 && !sec)) return syncing || Promise.resolve();
+  syncKey = key;
+  return syncing = rankCall('sync_player', body).catch(() => { if (syncKey === key) syncKey = ''; }); // 실패하면 다음에 다시
+}
+const PAWS = { 찹츄: ['#f2d39b', '#c99a55'], 시바: ['#e8913f', '#b0601d', 'sock'], 치즈냥이: ['#f3a95a', '#c3772c', 'stripe'] };
+function pawSvg(name, h) {
+  const [f, l, x] = PAWS[Object.keys(PAWS).find(k => name.endsWith(k)) || '치즈냥이'];
+  return `<svg width="62" height="${h}" viewBox="0 0 62 ${h}" aria-hidden="true"><path d="M14 ${h + 9} V42 C5 36 4 20 12 15 C14 5 25 4 28 9 C31 4 42 4 46 10 C57 13 58 34 49 42 V${h + 9}Z" fill="${f}" stroke="${l}" stroke-width="4"/>${
+    x === 'sock' ? '<path d="M8.5 34 C5 25 8 17 13.5 16 C15 7 25 6 28 12 C32 6 41 6 44.5 12 C54 15 55 27 51.5 34Z" fill="#fff6ea"/>' : x === 'stripe' ? '<path d="M34 42h14M36 50h11" stroke="#d27d2e" stroke-width="4" stroke-linecap="round"/>' : ''
+    }<path d="M23 11v9M38 11v9" stroke="${l}" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+}
+const esc = t => String(t).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+const rankVal = (m, v) => { v = +v; if (m === 'timed') return v + '잔'; if (m === 'three') return fmtT(v);
+  const h = Math.floor(v / 3600), n = Math.floor(v % 3600 / 60); return h ? `${h}시간 ${n}분` : n ? n + '분' : Math.floor(v) + '초'; };
+const rankRow = (m, r) => `<div class="rkRow ${r.me ? 'mine' : ''}"><i>${r.rank}</i><span>${r.me ? '나' : esc(r.name)}</span><b>${rankVal(m, r.value)}</b></div>`;
+const RANK_PAGE = 100;
+let rankMode = 'timed', rankSeq = 0, rankNext = 0, rankBusy = false; // rankNext: 다음에 받을 위치 (-1 = 끝)
+async function loadRank(m) {
+  const seq = ++rankSeq; rankMode = m; rankNext = -1; rankBusy = false;
+  document.querySelectorAll('#ovRank .seg button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.m === m)));
+  $('rkPod').innerHTML = ''; $('rkMe').style.display = 'none'; $('rkList').scrollTop = 0;
+  $('rkList').innerHTML = '<p class="rkMsg">불러오는 중…</p>';
+  try {
+    await syncRank();
+    const rows = await rankCall('get_board', { p_mode: m, p_id: pid, p_offset: 0, p_limit: RANK_PAGE });
+    if (seq !== rankSeq) return; // 그사이 다른 탭을 누름
+    const top = rows.filter(r => r.rank <= RANK_PAGE), me = rows.find(r => r.me);
+    $('rkPod').innerHTML = [[1, 104, 66], [0, 130, 86], [2, 88, 62]].map(([i, h, ph]) => { const r = top[i];
+      return `<div class="p ${r?.me ? 'me' : ''}">${r ? pawSvg(r.name, ph) : ''}<div class="bx" style="height:${h}px">${r ? `<span class="nm">${r.me ? '나' : esc(r.name)}</span><b>${rankVal(m, r.value)}</b>` : '<span class="nm">비어 있음</span>'}<div class="no">${i + 1}</div></div></div>`; }).join('');
+    $('rkList').innerHTML = top.slice(3).map(r => rankRow(m, r)).join('') || `<p class="rkMsg">${top.length ? '4등 자리가 비어 있어요' : '아직 기록이 없어요. 첫 1등이 되어 보세요!'}</p>`;
+    $('rkMe').style.display = ''; $('rkMe').innerHTML = me ? `<i>${me.rank}위</i><span>나</span><b>${rankVal(m, me.value)}</b>` : `<span>${m === 'practice' ? '연습하면' : m === 'three' ? '3잔 도전을 완주하면' : '1분 도전에서 한 잔을 완성하면'} 내 순위가 나와요</span>`;
+    rankNext = top.length === RANK_PAGE ? RANK_PAGE : -1;
+  } catch (e) {
+    if (seq !== rankSeq) return;
+    $('rkList').innerHTML = '<div class="rkMsg">랭킹을 불러오지 못했어요.<br>인터넷 연결을 확인해 주세요.<br><button class="btn btn-secondary" id="rkRetry">다시 시도</button></div>';
+    $('rkRetry').onclick = () => loadRank(m);
+  }
+}
+$('rkList').addEventListener('scroll', async () => { // 끝 가까이 내리면 다음 100명
+  const L = $('rkList'), m = rankMode, seq = rankSeq, off = rankNext;
+  if (off < 0 || rankBusy || L.scrollTop + L.clientHeight < L.scrollHeight - 300) return;
+  rankBusy = true;
+  try {
+    const rows = (await rankCall('get_board', { p_mode: m, p_id: pid, p_offset: off, p_limit: RANK_PAGE })).filter(r => r.rank > off && r.rank <= off + RANK_PAGE);
+    if (seq !== rankSeq) return;
+    L.insertAdjacentHTML('beforeend', rows.map(r => rankRow(m, r)).join('')); rankNext = rows.length === RANK_PAGE ? off + RANK_PAGE : -1;
+  } catch (e) {} finally { if (seq === rankSeq) rankBusy = false; } // 실패하면 다시 내릴 때 재시도
+});
+function openRank(on) { $('ovRank').classList.toggle('hidden', !on); $('ovStart').classList.toggle('hidden', on); if (on) loadRank(rankMode); else rankSeq++; }
+$('rankBtn').onclick = () => openRank(true);
+$('rankClose').onclick = () => openRank(false);
+document.querySelectorAll('#ovRank .seg button').forEach(b => b.onclick = () => { SFX.click?.(); loadRank(b.dataset.m); });
 // 일시 정지: 시간·기기 타이머 모두 멈춤 (update에 dt 0)
 function pauseGame(on) {
   if (phase !== 'play') return;
@@ -1969,16 +2083,18 @@ $('pause').onclick = e => { pauseGame(true); e.currentTarget.blur(); };
 $('resumeBtn').onclick = () => pauseGame(false);
 $('restartBtn').onclick = () => startGame();
 $('finishBtn').onclick = () => { paused = false; $('ovPause').classList.add('hidden'); endGame(); };
-$('pauseMenuBtn').onclick = showMenu;
+$('pauseMenuBtn').onclick = () => { showMenu(); syncRank(); };
 $('againBtn').onclick = () => startGame();
 $('menuBtn').onclick = showMenu;
 addEventListener('keydown', e => {
   if (e.code !== 'Escape') return;
   if (!$('ovHelp').classList.contains('hidden')) showHelp(false);
   else if (!$('ovShop').classList.contains('hidden')) openShop(false);
+  else if (!$('ovRank').classList.contains('hidden')) openRank(false);
   else if (phase === 'play') pauseGame(!paused);
 });
 showMenu();
+syncRank(); // 예전 기록도 랭킹에 올림
 // 준비 끝: 모드 카드 켜기 · '불러오는 중' 숨기기
 ['startTimed', 'startThree', 'startPractice'].forEach(id => $(id).disabled = false);
 $('loadStatus').style.display = 'none';

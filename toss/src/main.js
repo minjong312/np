@@ -1,7 +1,7 @@
 // 토스 인앱 연결: 가로 고정 · 기록 저장소 · 뒤로가기 · 나갈 때 확인창
 import { Screen, Storage, graniteEvent, closeView, loadFullScreenAd, showFullScreenAd } from '@apps-in-toss/web-framework';
 
-const KEYS = ['aaJangin.best60', 'aaJangin.bestLap', 'aaJangin.best3', 'aaJangin.mute', 'aaJangin.hand', 'aaJangin.beans', 'aaJangin.owned', 'aaJangin.led', 'aaJangin.adDay', 'aaJangin.mission'];
+const KEYS = ['aaJangin.best60', 'aaJangin.bestLap', 'aaJangin.best3', 'aaJangin.mute', 'aaJangin.hand', 'aaJangin.beans', 'aaJangin.owned', 'aaJangin.led', 'aaJangin.adDay', 'aaJangin.mission', 'aaJangin.pid', 'aaJangin.practice'];
 const safe = async (fn) => { try { return await fn(); } catch (e) { return undefined; } };
 
 // 1) 가로 고정
@@ -46,6 +46,7 @@ safe(() => graniteEvent.addEventListener('backEvent', { onEvent: () => {
   if (!ov.classList.contains('hidden')) showExit(false);
   else if (help && !help.classList.contains('hidden')) document.getElementById('helpClose').click();
   else if (!document.getElementById('ovShop').classList.contains('hidden')) document.getElementById('shopClose').click();
+  else if (!document.getElementById('ovRank').classList.contains('hidden')) document.getElementById('rankClose').click();
   else if (g && g.phase === 'play') g.pauseGame(!g.paused);
   else showExit(true);
 } }));
