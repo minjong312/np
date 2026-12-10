@@ -86,7 +86,8 @@
   #count { top: var(--edge); left: max(var(--edge), env(safe-area-inset-left)); font-size: var(--fs-body); white-space: nowrap; }
   #count .dim { color: var(--c-text-3); margin-left: var(--gap-m); }
   #count .hurry { color: var(--c-danger); }
-  #sign { top: calc(var(--edge) + var(--fs-body) + 8px); left: max(var(--edge), env(safe-area-inset-left)); font-size: var(--fs-small); color: var(--c-warn);
+  /* 경고: 가로 가운데, 세로 5칸 중 아래에서 2번째 칸 가운데(아래에서 30%). 밝은 카운터 위라 어두운 바탕을 깖 */
+  #sign { bottom: 30%; left: 50%; transform: translate(-50%, 50%); padding: 8px 16px; border-radius: 999px; background: rgba(26, 23, 20, 0.8); font-size: var(--fs-body); color: var(--c-warn);
     opacity: 0; transition: opacity 0.15s; white-space: nowrap; }
   #sign.show { opacity: 1; }
   #sign.info { color: var(--c-text-2); }
@@ -746,7 +747,7 @@ function noise(d, vol = 0.15, freq = 2000) {
   s.connect(f).connect(g).connect(master); s.start();
 }
 // ===== 배경 음악: 직접 만든 전자음 곡 (mockups/bgm/render.mjs의 A, 150 BPM). 파일 끝에 앞 0.5초를 겹쳐 둬서 0.1초~+51.2초 구간을 끊김 없이 반복 =====
-const BGM_LEN = 51.2, BGM_VOL = 0.19;
+const BGM_LEN = 51.2, BGM_VOL = 0.13;
 const bgmLoad = () => fetch('bgm.m4a').then(r => { if (!r.ok) throw new Error('bgm ' + r.status); return r.arrayBuffer(); }).catch(() => null);
 let bgmData = bgmLoad(), bgmOn = false;
 async function startBgm() {
