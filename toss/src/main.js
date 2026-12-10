@@ -1,5 +1,5 @@
 // 토스 인앱 연결: 가로 고정 · 기록 저장소 · 뒤로가기 · 나갈 때 확인창
-import { Screen, Storage, graniteEvent, closeView, loadFullScreenAd, showFullScreenAd } from '@apps-in-toss/web-framework';
+import { User, Screen, Storage, graniteEvent, closeView, loadFullScreenAd, showFullScreenAd } from '@apps-in-toss/web-framework';
 
 const KEYS = ['aaJangin.best60', 'aaJangin.bestLap', 'aaJangin.best3', 'aaJangin.mute', 'aaJangin.hand', 'aaJangin.beans', 'aaJangin.owned', 'aaJangin.led', 'aaJangin.adDay', 'aaJangin.mission', 'aaJangin.pid', 'aaJangin.practice'];
 const safe = async (fn) => { try { return await fn(); } catch (e) { return undefined; } };
@@ -14,6 +14,16 @@ for (const k of KEYS) {
 }
 const origSet = Storage.setItem && localStorage.setItem.bind(localStorage);
 if (origSet) localStorage.setItem = (k, v) => { origSet(k, v); if (KEYS.includes(k)) safe(() => Storage.setItem(k, String(v))); };
+
+// 2.2) 사용자 식별: 토스 사용자 식별키(앱마다 다른 익명 값)를 한 번 더 섞어 랭킹 번호로 씀 → 기기를 바꿔도 같은 사람. 키 원본은 서버에 안 보냄
+//      2초 안에 못 받으면 저장된 번호로 그냥 시작
+const userKey = await Promise.race([safe(() => User.getAnonymousKey()), new Promise(r => setTimeout(r, 2000))]);
+if (userKey?.hash) await safe(async () => {
+  const b = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('aa-jangin:' + userKey.hash))).slice(0, 16);
+  b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128;
+  const id = [...b].map(x => x.toString(16).padStart(2, '0')).join('').replace(/(.{8})(.{4})(.{4})(.{4})(.{12})/, '$1-$2-$3-$4-$5');
+  if (localStorage.getItem('aaJangin.pid') !== id) localStorage.setItem('aaJangin.pid', id);
+});
 
 // 2.5) 보상형 광고: 콘솔에서 만든 광고 그룹 ID를 넣으면 버튼이 나타남 (비어 있으면 광고 버튼 숨김)
 const AD_REWARD_ID = '';
