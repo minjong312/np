@@ -1,54 +1,81 @@
-# MS 스토어 제출 안내 (토스 게임 등급을 받기 위한 출시)
+# MS 스토어 제출: 위에서부터 그대로 붙여 넣기
 
-- 게임 주소: https://minjong312.github.io/np/
-- 개인정보처리방침: https://minjong312.github.io/np/privacy.html
+이름 예약과 패키지 파일은 끝남(2026-12-11). [파트너 센터](https://partner.microsoft.com/dashboard) > 앱 및 게임 > 카페 알바 시뮬레이션 > **제출 시작**.
+화면의 메뉴 이름은 조금 다를 수 있음.
 
-## 1. 이름 예약
-파트너 센터(partner.microsoft.com) > 앱 및 게임 > 새 제품 > **MSIX 또는 PWA 앱** > 이름 `카페 알바 시뮬레이션`
-(이름이 이미 쓰이고 있으면 멈추고 확인. 토스 앱 이름과 같아야 함)
+## 1. 가격 및 사용 가능 여부
+- 시장: 기본값(모든 시장) 그대로. 대한민국이 꼭 들어가야 함
+- 표시 여부: 공개. 스토어에서 검색되게
+- 가격: **무료**
 
-## 2. 값 3개 복사
-제품 관리 > 제품 ID(Product identity)
-- 패키지 ID (Package/Identity/Name)
-- 게시자 ID (Package/Identity/Publisher, `CN=`으로 시작)
-- 게시자 표시 이름 (PublisherDisplayName)
+## 2. 속성
+- 범주: **게임**, 장르는 시뮬레이션(없으면 캐주얼)
+- 개인정보를 수집하거나 전송하나요: **예** (랭킹용 무작위 번호와 게임 기록을 서버에 보냄)
+- 개인정보처리방침 URL: `https://minjong312.github.io/np/privacy.html`
+- 웹 사이트: `https://minjong312.github.io/np/`
+- 지원 연락처: `https://github.com/minjong312/np/issues` (이메일만 받으면 직접 입력)
 
-## 3. 패키지 만들기
-1. pwabuilder.com에 게임 주소 입력
-2. Package For Stores > Windows > 위 값 3개 붙여 넣기 > 다운로드
-3. 압축을 풀면 `.msixbundle`, `.classic.appxbundle` 파일이 나옴
-
-## 4. 제출 칸 채우기
-| 칸 | 값 |
-|---|---|
-| 가격 | 무료 |
-| 시장 | 대한민국 포함 |
-| 범주 | 게임 (장르는 시뮬레이션이나 캐주얼) |
-| 개인정보처리방침 | 위 주소 |
-| 패키지 | 3번의 파일 2개 |
-| 언어 | 한국어 |
-| 스크린샷 | web/images/ 의 ms-1-play, ms-2-home, ms-3-shop |
-| 로고 | web/dist/icon-512.png 또는 toss/store/icon-600.png (칸이 요구하는 크기에 맞게) |
-
-**설명**: toss/store/소개글.md의 '상세 설명'을 그대로 붙여 넣기
-
-**인증 참고 사항(Notes for certification)**
-No login is required. Click a mode on the start screen to play with the mouse. Right-click puts down the item in your hand, Space finishes a drink, and Esc pauses the game. There are no real-money purchases. Beans are earned only by playing, and the random draw uses only those beans. Draw odds are shown on the draw screen.
-
-## 5. 연령 등급 설문: 사실대로 답하기
-실제 문항 표현이 다르면 아래 사실에 맞춰 고름.
-- 앱 종류: 게임
+## 3. 연령 등급: 사실대로 답하기
+문항 표현이 다르면 아래 사실에 맞춰 고름. 헷갈리면 캡처해서 물어보기.
+- 종류: 게임
 - 폭력, 공포, 성적 내용, 욕설, 술·담배·약물: 없음 (커피만 나옴)
 - 실제 돈을 거는 도박: 없음
-- 디지털 상품을 실제 돈으로 구매: 없음
-- 이용자끼리 대화, 사진·글 공유: 없음 (랭킹은 자동으로 지은 이름과 기록만 보임)
+- 실제 돈으로 사는 상품: 없음
+- 이용자끼리 대화, 사진·글 공유: 없음 (랭킹에는 자동으로 지은 이름과 기록만 보임)
 - 위치 공유: 없음
-- 뽑기에 관한 문항이 있으면: **있음**. 게임에서 얻은 원두로만 뽑고, 현금 구매와 환전은 없음
+- 무작위 뽑기: **있음**. 게임에서 얻은 원두로만 뽑고, 현금 구매와 환전은 없음
 
-## 6. 출시 후
+## 4. 패키지
+web/ms-package 폴더의 파일 **2개 모두** 끌어다 놓기. 같은 파일을 두 번 올리지 않기.
+- `CafeAlba.msixbundle`
+- `CafeAlba.classic.appxbundle`
+
+기기는 Windows 10/11 데스크톱만 선택. (HoloLens는 선택돼 있으면 해제)
+
+## 5. 스토어 목록 (한국어)
+- 제품 이름: 카페 알바 시뮬레이션
+- 스크린샷(데스크톱): web/images 폴더의 `ms-1-play.png`, `ms-2-home.png`, `ms-3-shop.png`
+- 로고: 비워도 되면 비움. 꼭 넣어야 하면 물어보기
+- 간단한 설명: `1분 안에 아이스 아메리카노를 만드는 카페 게임`
+- 설명:
+
+```
+아이스 아메리카노를 손으로 직접 만드는 카페 게임이에요.
+
+게임을 켜고 1분 도전, 3잔 도전, 연습 중 하나를 골라요.
+컵을 꺼내 정수기를 누르면 물이 차고, 아이스빈에서 얼음을 퍼서 컵에 담아요.
+포터필터를 돌려 빼서 커피 찌꺼기를 털고, 원두를 갈아 누른 뒤 머신에 끼우고 초록 버튼을 누르면 샷이 나와요.
+샷을 컵에 붓고 뚜껑과 홀더를 끼운 다음 완성 버튼을 누르면 한 잔이 완성돼요. 순서는 마음대로 정할 수 있어요.
+
+1분 도전은 1분 동안 만든 잔 수, 3잔 도전은 3잔을 만드는 데 걸린 시간을 겨뤄요. 연습은 시간 제한이 없고 한 잔에 몇 초 걸렸는지 알려 줘요.
+랭킹보드에서 1분 도전, 3잔 도전, 연습 시간 순위와 내 순위를 볼 수 있어요.
+
+커피를 완성하면 원두가 쌓여요. 원두로 골든 리트리버 찹츄, 시바, 치즈냥이 손과 카페 조명 색을 바꿀 수 있어요.
+매일 미션 3개를 하면 미션마다 원두를 30개씩 받아요.
+원두 60개로 뽑기를 할 수 있고, 확률은 뽑기 화면에 나와요. 원두는 게임 안에서만 쓰고 돈으로 사거나 바꿀 수 없어요.
+```
+
+## 6. 제출 옵션
+**인증 참고 사항(Notes for certification)**
+```
+No login is required. Click a mode on the start screen to play with the mouse. Right-click puts down the item in your hand, Space finishes a drink, and Esc pauses the game. There are no real-money purchases. Beans are earned only by playing, and the random draw uses only those beans. Draw odds are shown on the draw screen.
+```
+
+**runFullTrust를 왜 쓰는지 물으면**
+```
+This is a Progressive Web App packaged with PWABuilder. runFullTrust is required by the PWABuilder launcher to open the web app in Microsoft Edge. The app does not use it for anything else.
+```
+
+## 7. 제출
+**인증을 위해 제출** 누르기. 다른 개발자 후기로는 심사에 4영업일쯤 걸렸고 완료 메일이 안 왔다고 하니 파트너 센터에서 직접 확인.
+
+## 8. 출시 후
 1. 게임물관리위원회(grac.or.kr)의 자체등급분류 게임물 조회에서 `카페 알바 시뮬레이션` 검색
-2. 등급분류번호, 일자를 적고 MS 스토어 앱 화면(등급 표시가 보이게) 캡처
-3. 토스 콘솔 > 게임 등급분류에 스토어 주소와 함께 입력. 사업자명 `Microsoft Corporation`, 등록자명은 스토어에 보이는 게시자 이름
+2. 등급분류번호와 일자를 적고, 스토어 페이지를 등급이 보이게 캡처
+   - 스토어 주소: https://apps.microsoft.com/detail/9nj55hwn98sl
+3. 토스 콘솔 > 게임 등급분류에 입력. 자체등급분류사업자명 `Microsoft Corporation`, 등록자명 `dodohyeon`
+4. 등록자명이 토스에 적은 본인 이름(사업자명)과 다르면 사유를 적어야 함. 본인 계정이 맞으면: `Microsoft 스토어 개발자 계정의 게시자 표시 이름을 별명(dodohyeon)으로 등록했습니다. 앱인토스 신청인과 같은 사람입니다.`
 
-## 웹 공개판 다시 올리기
-`node web/build.mjs` → web/dist 내용을 gh-pages 브랜치에 푸시
+## 다시 만들 때
+- 웹 공개판: `node web/build.mjs` → web/dist 내용을 gh-pages 브랜치에 푸시. 게임 내용만 바뀌면 MS에 다시 제출할 필요 없음
+- 패키지: 이름이나 아이콘이 바뀌면 버전을 올려 다시 만들고 제출. PWABuilder에서 앱 이름 칸은 꼭 `카페 알바 시뮬레이션`(기본값은 짧은 이름이라 예약 이름과 달라짐), 값 3개는 파트너 센터 > 제품 ID

@@ -156,6 +156,7 @@ PC 브라우저용 웹게임. 아이스 아메리카노를 최대한 빨리 만�
 
 - 순서·체크리스트는 toss/store/출시순서.md, 콘솔 입력 글은 toss/store/소개글.md, 이미지는 toss/store/images/(make-images.py).
 - **게임 등급분류 경로 = MS 스토어**(사용자 결정 2026-12-11, 개발자 등록 완료). 웹 공개판을 PWA로 포장해 무료 출시 → 게임위 조회 번호를 토스 콘솔에 입력. 안내: web/MS스토어.md
+  - 이름 예약·패키지 생성 끝(스토어 ID 9NJ55HWN98SL, 파일은 web/ms-package/, git 제외). 제출은 사용자가 직접.
   - 구글은 제외(2023-11-13 이후 만든 개인 계정 = 테스터 12명 14일 필요). 원스토어는 웹게임 반려 사례, 스토브는 토스 인정 사례를 못 찾음. MS가 막히면 GCRB 간소화 등급분류.
 - 웹 공개판: https://minjong312.github.io/np/ (GitHub Pages, gh-pages 브랜치). `web/build.mjs`가 index.html로 web/dist를 만듦(three.js 포함, 서비스 워커, 개인정보처리방침). 웹 기록도 토스와 같은 랭킹에 들어감.
 
