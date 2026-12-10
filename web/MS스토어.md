@@ -3,6 +3,8 @@
 이름 예약과 패키지 파일은 끝남(2026-12-11). [파트너 센터](https://partner.microsoft.com/dashboard) > 앱 및 게임 > 카페 알바 시뮬레이션 > **제출 시작**.
 화면의 메뉴 이름은 조금 다를 수 있음.
 
+제품 종류는 꼭 **MSIX 또는 PWA 게임**. `GDK game`으로 만들면 패키지의 runFullTrust가 거절되고, 종류는 나중에 못 바꿔서 지우고 새로 만들어야 함(2026-12-11에 겪음).
+
 ## 1. 가격 및 사용 가능 여부
 - 시장: 기본값(모든 시장) 그대로. 대한민국이 꼭 들어가야 함
 - 표시 여부: 공개. 스토어에서 검색되게
@@ -13,7 +15,8 @@
 - 개인정보를 수집하거나 전송하나요: **예** (랭킹용 무작위 번호와 게임 기록을 서버에 보냄)
 - 개인정보처리방침 URL: `https://minjong312.github.io/np/privacy.html`
 - 웹 사이트: `https://minjong312.github.io/np/`
-- 지원 연락처: `https://github.com/minjong312/np/issues` (이메일만 받으면 직접 입력)
+- 지원 연락처: `https://github.com/minjong312/np/issues` (이메일은 형식 오류가 났음)
+- 주소와 전화번호: **비워 둠**. 개인 개발자는 선택 항목 ([MS 문서](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/support-info))
 
 ## 3. 연령 등급: 사실대로 답하기
 문항 표현이 다르면 아래 사실에 맞춰 고름. 헷갈리면 캡처해서 물어보기.
@@ -72,7 +75,7 @@ This is a Progressive Web App packaged with PWABuilder. runFullTrust is required
 ## 8. 출시 후
 1. 게임물관리위원회(grac.or.kr)의 자체등급분류 게임물 조회에서 `카페 알바 시뮬레이션` 검색
 2. 등급분류번호와 일자를 적고, 스토어 페이지를 등급이 보이게 캡처
-   - 스토어 주소: https://apps.microsoft.com/detail/9nj55hwn98sl
+   - 스토어 주소: https://apps.microsoft.com/detail/9N0D1D5MDKW2
 3. 토스 콘솔 > 게임 등급분류에 입력. 자체등급분류사업자명 `Microsoft Corporation`, 등록자명 `dodohyeon`
 4. 등록자명이 토스에 적은 본인 이름(사업자명)과 다르면 사유를 적어야 함. 본인 계정이 맞으면: `Microsoft 스토어 개발자 계정의 게시자 표시 이름을 별명(dodohyeon)으로 등록했습니다. 앱인토스 신청인과 같은 사람입니다.`
 
