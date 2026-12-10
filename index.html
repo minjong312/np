@@ -2023,12 +2023,13 @@ function syncRank() {
   syncKey = key;
   return syncing = rankCall('sync_player', body).catch(() => { if (syncKey === key) syncKey = ''; }); // 실패하면 다음에 다시
 }
+// 시상대 손: 손바닥 쪽(분홍 젤리)이 보이게
 const PAWS = { 찹츄: ['#f2d39b', '#c99a55'], 시바: ['#e8913f', '#b0601d', 'sock'], 치즈냥이: ['#f3a95a', '#c3772c', 'stripe'] };
 function pawSvg(name, h) {
   const [f, l, x] = PAWS[Object.keys(PAWS).find(k => name.endsWith(k)) || '치즈냥이'];
   return `<svg width="62" height="${h}" viewBox="0 0 62 ${h}" aria-hidden="true"><path d="M14 ${h + 9} V42 C5 36 4 20 12 15 C14 5 25 4 28 9 C31 4 42 4 46 10 C57 13 58 34 49 42 V${h + 9}Z" fill="${f}" stroke="${l}" stroke-width="4"/>${
-    x === 'sock' ? '<path d="M8.5 34 C5 25 8 17 13.5 16 C15 7 25 6 28 12 C32 6 41 6 44.5 12 C54 15 55 27 51.5 34Z" fill="#fff6ea"/>' : x === 'stripe' ? '<path d="M34 42h14M36 50h11" stroke="#d27d2e" stroke-width="4" stroke-linecap="round"/>' : ''
-    }<path d="M23 11v9M38 11v9" stroke="${l}" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+    x === 'sock' ? '<path d="M16 43.5 V41 C7 35 6 21 13.5 16.5 C15.5 7 25 6 28 12 C32 6 41 6 44.5 12 C54 15 55 34 47 41 V43.5Z" fill="#fff6ea"/>' : x === 'stripe' ? '<path d="M35 50h12M37 58h10" stroke="#d27d2e" stroke-width="4" stroke-linecap="round"/>' : ''
+    }<g fill="#ff8a95"><path d="M31 24.5 C36 24.5 39 28 41 31 C44 35.5 40 39.5 36 38.5 C33 37.5 29 37.5 26 38.5 C22 39.5 18 35.5 21 31 C23 28 26 24.5 31 24.5Z"/><ellipse cx="15.5" cy="25" rx="3.6" ry="4.6" transform="rotate(-22 15.5 25)"/><ellipse cx="24.5" cy="17" rx="3.7" ry="4.8" transform="rotate(-8 24.5 17)"/><ellipse cx="37" cy="17" rx="3.7" ry="4.8" transform="rotate(8 37 17)"/><ellipse cx="46" cy="25" rx="3.6" ry="4.6" transform="rotate(22 46 25)"/></g></svg>`;
 }
 const esc = t => String(t).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
 const rankVal = (m, v) => { v = +v; if (m === 'timed') return v + '잔'; if (m === 'three') return fmtT(v);
