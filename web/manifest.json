@@ -1,0 +1,19 @@
+{
+  "id": "/np/",
+  "name": "아아 장인",
+  "short_name": "아아 장인",
+  "description": "1분 안에 아이스 아메리카노를 만드는 카페 게임",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/np/",
+  "scope": "/np/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#1a1714",
+  "theme_color": "#1a1714",
+  "categories": ["games"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
