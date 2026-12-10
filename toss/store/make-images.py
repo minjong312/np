@@ -9,7 +9,7 @@ startGame('timed'); started=true; timeLeft=34; count=3;
 '''
 V={ # 이름: (너비, 높이, 저장값, 모듈 코드, CSS)
 'thumbnail':(966,414,'cheese',SCENE+"mouse.x=650;mouse.y=290;updNdc();",
- "#count,#sign,#done,#drop,#pause,.tag{display:none!important}body::after{content:'주말 점심\\A 카페 알바 체험';white-space:pre;text-align:right;position:fixed;right:36px;top:34px;font:800 54px/1.2 -apple-system,'Apple SD Gothic Neo';color:#fff;paint-order:stroke;-webkit-text-stroke:12px #1a1714}"),
+ "#count,#sign,#done,#drop,#pause,.tag{display:none!important}body::after{content:'카페 알바\\A 시뮬레이션';white-space:pre;text-align:right;position:fixed;right:36px;top:34px;font:800 54px/1.2 -apple-system,'Apple SD Gothic Neo';color:#fff;paint-order:stroke;-webkit-text-stroke:12px #1a1714}"),
 'screenshot-1-play':(752,371,'shiba',SCENE+"mouse.x=520;mouse.y=262;updNdc();",""),
 'screenshot-2-home':(752,371,'retriever',"",""),
 'screenshot-3-shop':(752,371,'human',"$('shopBtn').click();setTimeout(()=>document.querySelector('.item[data-k=cheese]').click(),200);",""),

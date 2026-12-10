@@ -1,6 +1,6 @@
 {
-  "name": "주말 점심 카페 알바 체험",
-  "short_name": "카페 알바 체험",
+  "name": "카페 알바 시뮬레이션",
+  "short_name": "카페 알바",
   "start_url": "./",
   "display": "fullscreen",
   "orientation": "landscape",
