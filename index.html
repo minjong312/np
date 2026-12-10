@@ -155,11 +155,14 @@
     font-weight: 600; font-size: var(--fs-body); font-variant-numeric: tabular-nums; color: var(--c-text); }
   .beanChip.gain { border-color: var(--c-accent); color: var(--c-accent); }
   .wallet { position: absolute; top: max(12px, env(safe-area-inset-top)); left: max(var(--edge), env(safe-area-inset-left)); display: flex; gap: 8px; align-items: center; }
-  .wallet .btn, .shopTop .btn { min-height: 36px; padding: 0 14px; font-size: var(--fs-small); }
+  .wallet .btn { min-height: 36px; padding: 0 14px; font-size: var(--fs-small); }
   #ovShop { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: space-between; color: var(--c-text); }
   #ovShop.hidden { display: none; }
-  .shopTop { display: flex; justify-content: space-between; align-items: center; padding: max(12px, env(safe-area-inset-top)) max(var(--edge), env(safe-area-inset-right)) 0 max(var(--edge), env(safe-area-inset-left)); }
-  .toss .shopTop { padding-right: 110px; } /* 토스 닫기(X) 자리 비움 */
+  .shopTop { display: flex; gap: 10px; align-items: center; padding: max(12px, env(safe-area-inset-top)) max(var(--edge), env(safe-area-inset-right)) 0 max(var(--edge), env(safe-area-inset-left)); }
+  .backBtn { width: var(--hit-min); height: var(--hit-min); padding: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.55); background: rgba(26,23,20,.55); color: var(--c-text);
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+  .backBtn:focus-visible { outline: none; box-shadow: var(--ring); }
+  .shopTop .beanChip { background: rgba(26,23,20,.55); }
   .sheet { background: rgba(26,23,20,.92); border-radius: 18px 18px 0 0; padding: 10px max(var(--edge), env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(var(--edge), env(safe-area-inset-left)); }
   .tabs { display: flex; gap: 6px; margin-bottom: 8px; }
   .tabs button { min-height: 32px; padding: 0 14px; border-radius: 999px; border: 0; background: transparent; color: var(--c-text-3); font: inherit; font-weight: 700; cursor: pointer; }
@@ -193,7 +196,8 @@
   .mis .row1 .pg { font-size: var(--fs-caption); color: var(--c-text-3); font-variant-numeric: tabular-nums; }
   .mis .btn { min-height: 34px; padding: 0 12px; font-size: var(--fs-small); }
 
-  .shopAct .btn { min-height: 40px; }
+  .shopAct { min-height: 40px; }
+  .shopAct .btn, .mis .btn, #pullBtn { min-height: 40px; display: inline-flex; flex-direction: row; align-items: center; justify-content: center; white-space: nowrap; }
   .soundSw:focus-visible { outline: none; box-shadow: var(--ring); }
   .soundSw svg .spk { fill: currentColor; } .soundSw svg .wave, .soundSw svg .xmark { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
   .soundSw .xmark { display: none; }
@@ -205,13 +209,14 @@
   .ov .a2hs { display: none; font-size: var(--fs-caption); } .ios-browser .ov .a2hs { display: block; }
   .ov .status { font-size: var(--fs-caption); color: var(--c-text-3); }
   .ov .status.error { color: var(--c-danger); }
-  #ovHelp { background: var(--c-scrim-strong); z-index: 5; }
+  #ovHelp { background: var(--c-scrim-strong); z-index: 7; } /* 일시 정지(6) 위에서도 열림 */
   .help { max-width: 560px; text-align: left; }
   .help h2 { color: var(--c-text); margin-bottom: var(--gap-m); }
   .help .goal { color: var(--c-text); font-weight: 600; margin-bottom: var(--gap-s); }
-  .help ol { margin: 0 0 8px; padding-left: 20px; font-size: var(--fs-small); line-height: 1.7; color: var(--c-text-2); }
+  .help dl { margin: 0 0 var(--gap-m); display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: var(--fs-body); line-height: 1.5; }
+  .help dt { font-weight: 700; color: var(--c-accent); white-space: nowrap; } .help dd { margin: 0; color: var(--c-text); }
   .help .btn { margin-top: var(--gap-l); }
-  @media (max-height: 500px) { .ov { padding-top: 8px; padding-bottom: 8px; } .ov p { line-height: 1.45; } .help ol { line-height: 1.5; } }
+  @media (max-height: 500px) { .ov { padding-top: 8px; padding-bottom: 8px; } .ov p { line-height: 1.45; } }
 </style>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
@@ -243,17 +248,14 @@
 <div class="ov hidden" id="ovHelp">
   <div class="help">
     <h2>게임 설명</h2>
-    <p class="goal">얼음 가득 · 물 80% · 샷 · 뚜껑 · 홀더를 채운 컵이 한 잔</p>
-    <ol>
-      <li>컵 보관대 클릭 → 컵 꺼내기. 정수기 클릭 → 컵이 아래로 가서 물이 자동으로 참</li>
-      <li>아이스빈 클릭(스쿱 잡기) → 다시 클릭(얼음 푸기) → 컵 클릭</li>
-      <li>포터필터 핸들 클릭 → ← 드래그로 돌려 빼기 → 드로어 클릭(퍽 털기)</li>
-      <li>분쇄기 클릭(자동 분쇄) → 탬퍼 클릭 → 머신 클릭(결합) → 초록 버튼(추출)</li>
-      <li>샷잔 클릭 → 컵 클릭. 뚜껑 · 홀더 클릭 → 완성</li>
-    </ol>
-    <p>원두는 결합하고 30초, 샷은 받고 1분이 지나면 못 써요. 망친 컵은 싱크대에.<br>
-      컵이 2개 이상이면 컵을 클릭해 고를 수 있어요. 그룹 · 포터필터 · 샷잔은 2개씩.<br>
-      <span class="pcOnly">우클릭 = 내려놓기 · Space = 완성 · Esc = 일시 정지</span><span class="touchOnly a2hsTip">아이폰: 공유 → 홈 화면에 추가 → 아이콘으로 실행하면 주소창 없이 전체 화면</span></p>
+    <p class="goal">컵에 다섯 가지를 채우고 완성! 순서는 마음대로.</p>
+    <dl>
+      <dt>얼음</dt><dd>아이스빈 두 번 → 컵</dd>
+      <dt>물</dt><dd>정수기 (알아서 차요)</dd>
+      <dt>샷</dt><dd>핸들 잡고 ← 돌려 빼기 → 드로어 → 분쇄기 → 탬퍼 → 머신 → 초록 버튼 → 샷잔 → 컵</dd>
+      <dt>뚜껑 · 홀더</dt><dd>머신 위에서 하나씩</dd>
+    </dl>
+    <p>물과 샷이 나오는 동안 다음 일을 하면 빨라요. 망친 컵은 싱크대로.<span class="pcOnly"><br>우클릭 = 내려놓기 · Space = 완성 · Esc = 일시 정지</span><span class="touchOnly a2hsTip"><br>아이폰: 공유 → 홈 화면에 추가하면 전체 화면</span></p>
     <button class="btn btn-primary" id="helpClose">닫기</button>
   </div>
 </div>
@@ -261,6 +263,7 @@
   <h2>일시 정지</h2>
   <div class="col">
     <button class="btn btn-primary" id="resumeBtn">계속하기</button>
+    <button class="btn btn-secondary" id="pauseHelpBtn">게임 설명</button>
     <button class="btn btn-secondary" id="restartBtn">처음부터 다시</button>
     <button class="btn btn-secondary" id="finishBtn">끝내고 기록 보기</button>
     <button class="btn btn-secondary" id="pauseMenuBtn">메뉴로</button>
@@ -268,7 +271,7 @@
   <button class="soundSw" role="switch" aria-checked="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="xmark" d="M16 9l6 6M22 9l-6 6"/></svg><span class="lbl">소리 켜짐</span><span class="trk"><span class="knob"></span></span></button>
 </div>
 <div class="hidden" id="ovShop">
-  <div class="shopTop"><span class="beanChip"><svg class="bean" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-30 12 12)"><ellipse cx="12" cy="12" rx="7" ry="9.6" fill="currentColor" stroke="#111" stroke-width="1.8"/><path d="M12 3.4c-2.2 3 2.2 5.6 0 8.6s2.2 5.6 0 8.6" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></g></svg><span class="num" id="shopBeans">0</span></span><button class="btn btn-secondary" id="shopClose">닫기</button></div>
+  <div class="shopTop"><button class="backBtn" id="shopClose" aria-label="상점 닫기"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="beanChip"><svg class="bean" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-30 12 12)"><ellipse cx="12" cy="12" rx="7" ry="9.6" fill="currentColor" stroke="#111" stroke-width="1.8"/><path d="M12 3.4c-2.2 3 2.2 5.6 0 8.6s2.2 5.6 0 8.6" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></g></svg><span class="num" id="shopBeans">0</span></span></div>
   <div class="sheet">
     <div class="tabs" role="tablist"><button role="tab" data-cat="hand" aria-selected="true">손</button><button role="tab" data-cat="led" aria-selected="false">조명</button><button role="tab" data-cat="gacha" aria-selected="false">뽑기</button><button role="tab" data-cat="book" aria-selected="false">도감</button><button role="tab" data-cat="mission" aria-selected="false">미션<span class="dot hidden" id="misDot"></span></button></div>
     <div class="items" id="shopItems"></div>
@@ -594,16 +597,14 @@ function pawGeo(S) {
    [0.05, R], [0.1, R], [0.14, R], [0.18, R], [0.22, R], [0.26, R], [0.3, R], [0.33, R * 0.6], [BACK, 0]].forEach(([z, r]) => pts.push(new THREE.Vector2(r, z)));
   const geo = new THREE.LatheGeometry(pts, 48); geo.rotateX(Math.PI / 2);
   const p = geo.attributes.position, col = [], C = k => new THREE.Color(k);
-  const fur = C(S.fur), line = C(S.line), sock = S.sock && C(S.sock), stripe = S.stripe && C(S.stripe);
+  const fur = C(S.fur), sock = S.sock && C(S.sock), stripe = S.stripe && C(S.stripe);
   for (let i = 0; i < p.count; i++) {
     let x = p.getX(i), y = p.getY(i) * 0.72, z = p.getZ(i);           // 손등처럼 납작
-    const near = Math.max(0, Math.min(1, (TIP + 0.06 - z) / 0.06));    // 끝 구간: 발가락 볼록 3개
-    const toe = Math.abs(Math.cos(1.5 * Math.PI * x / R));
-    if (near > 0 && y > -0.01) z -= 0.024 * near * Math.pow(toe, 0.45);   // 더 깊게
+    const k = Math.max(0, Math.min(1, (z + 0.035) / 0.085)), arm = k * k * (3 - 2 * k); // 발끝은 통통, 팔은 살짝 가늘게
+    x *= 1.1 - 0.26 * arm;
     p.setXYZ(i, x, y, z);
     let c = fur;
     if (sock && z < -0.03) c = sock;
-    if (near > 0.15 && y > 0.004 && toe < 0.3) c = line;            // 발가락 사이 홈: 위에서도 보이게 진한 선
     if (stripe && y > 0 && x > -0.018 && [[-0.03, -0.021], [-0.008, 0.001], [0.014, 0.023]].some(([a, b]) => z > a && z < b)) c = stripe;
     col.push(c.r, c.g, c.b);
   }
@@ -619,34 +620,52 @@ function makePaw(k) { // 손 그룹 안(손 크기 0.8 기준)에 넣을 발 하
   const g = new THREE.Group(); g.scale.setScalar(1.05); g.rotation.x = 0.04; // 발끝이 위를 보게 덜 숙임
   g.add(new THREE.Mesh(geo, new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: PAW_GRAD })),
         new THREE.Mesh(hullGeo, new THREE.MeshBasicMaterial({ color: S.line, side: THREE.BackSide })));
+  // 발가락 3개: 통통한 알약 모양. 외곽선이 사이 홈을 그려 줘서 게임 시점에서도 갈라져 보임
+  [-1, 0, 1].forEach(i => { const c = new THREE.CapsuleGeometry(0.0215, 0.022, 8, 20); c.rotateX(Math.PI / 2);
+    toonPart(g, c, S.sock || S.fur, S.line, i * 0.04, 0.012, i ? -0.076 : -0.09).rotation.y = i * -0.12; });
+  [-1, 1].forEach(i => { const c = new THREE.CapsuleGeometry(0.0038, 0.026, 4, 10); c.rotateX(Math.PI / 2); // 발가락 사이 짧은 선
+    const l = new THREE.Mesh(c, new THREE.MeshBasicMaterial({ color: S.line })); l.position.set(i * 0.0205, 0.031, -0.08); l.rotation.set(-0.5, i * -0.12, 0); g.add(l); });
   return g;
 }
 
 // 손
-function makeHand(sleeve = true) {
-  const h = new THREE.Group(), fingers = [];
-  box(h, 0.09, 0.03, 0.1, COL.skin, 0, 0, 0, { noShadow: true });
-  for (let i = 0; i < 4; i++) {
-    const f = new THREE.Group(); f.position.set(-0.033 + i * 0.022, 0.015, -0.05);
-    box(f, 0.018, 0.022, 0.07, COL.skin, 0, -0.011, -0.035, { noShadow: true });
-    h.add(f); fingers.push(f);
-  }
-  box(h, 0.02, 0.022, 0.05, COL.skin, -0.06, 0, -0.01, { rz: 0.6, noShadow: true });
-  if (sleeve) box(h, 0.07, 0.07, 0.25, COL.sleeve, 0, -0.03, 0.17, { noShadow: true });
-  h.scale.setScalar(0.8);
-  h.userData.fingers = fingers;
+// 사람 손: 동물 손과 같은 둥근 툰 모양·크기 (통통한 손가락 4개 + 엄지 + 흰 소매). side: 엄지 방향 (-1 = 오른손)
+const HUMAN = { skin: '#f9d3b4', line: '#c48a66', sleeve: '#ffffff', sleeveLine: '#aaa59d' };
+function toonPart(parent, geo, color, line, x = 0, y = 0, z = 0) {
+  const g = new THREE.Group(); g.position.set(x, y, z);
+  g.add(new THREE.Mesh(geo, new THREE.MeshToonMaterial({ color, gradientMap: PAW_GRAD })),
+        new THREE.Mesh(pawOutline(geo, 0.0055), new THREE.MeshBasicMaterial({ color: line, side: THREE.BackSide })));
+  parent.add(g); return g;
+}
+function makeHuman(side) {
+  const g = new THREE.Group(), fingers = []; g.scale.setScalar(1.18);
+  const cap = (r, len, axis) => { const c = new THREE.CapsuleGeometry(r, len, 8, 20); axis === 'x' ? c.rotateZ(Math.PI / 2) : c.rotateX(Math.PI / 2); return c; };
+  toonPart(g, cap(0.042, 0.032, 'x').scale(1, 0.72, 1.1), HUMAN.skin, HUMAN.line);                  // 손등
+  [0.026, 0.038, 0.036, 0.022].forEach((len, i) => {
+    const f = new THREE.Group(); f.position.set(side * (-0.04 + i * 0.0267), 0.002, -0.028); g.add(f); fingers.push(f);
+    toonPart(f, cap(0.0165, len, 'z'), HUMAN.skin, HUMAN.line, 0, 0, -0.016 - len / 2);
+  });
+  toonPart(g, cap(0.0165, 0.03, 'z'), HUMAN.skin, HUMAN.line, side * 0.062, -0.004, -0.012).rotation.y = side * -0.6; // 엄지
+  toonPart(g, cap(0.05, 0.2, 'z').scale(1, 0.76, 1), HUMAN.sleeve, HUMAN.sleeveLine, 0, 0, 0.18);       // 소매
+  toonPart(g, cap(0.04, 0.034, 'x').scale(1, 0.78, 0.5), HUMAN.sleeve, HUMAN.sleeveLine, 0, 0, 0.055);  // 소맷단
+  return { g, fingers };
+}
+function makeHand(side) {
+  const h = new THREE.Group(), H = makeHuman(side);
+  h.add(H.g); h.scale.setScalar(0.8);
+  h.userData.fingers = H.fingers;
   scene.add(h);
   return h;
 }
-const rHand = makeHand(), lHand = makeHand();
+const rHand = makeHand(-1), lHand = makeHand(1);
 rHand.rotation.y = 0.25; lHand.rotation.y = -0.35;
 // 무언가를 들고 있을 때 오른손이 화면을 가리지 않게 반투명 처리하려고 재질을 따로 둠
 const ownMats = obj => { const list = []; obj.traverse(o => { if (o.material) { o.material = o.material.clone(); o.material.transparent = true; list.push(o.material); } }); return list; };
 let rHandMats = ownMats(rHand);
-// 손 모양: human | retriever | shiba | cheese (상점 생기기 전까지 시작 화면에서 고름)
+// 손 모양: human | retriever(찹츄) | shiba | cheese
 let handSkin = 'human'; try { const v = localStorage.getItem('aaJangin.hand'); if (v && (v === 'human' || PAW_SK[v])) handSkin = v; } catch (e) {}
 function setHandSkin(k) {
-  handSkin = k; try { localStorage.setItem('aaJangin.hand', k); } catch (e) {}
+  handSkin = k;
   [rHand, lHand].forEach(h => {
     if (h.userData.paw) { h.remove(h.userData.paw); h.userData.paw = null; }
     h.children.forEach(c => c.visible = k === 'human');
@@ -659,7 +678,7 @@ setHandSkin(handSkin);
 const LEDS = { gold: '#ffd27a', white: '#eef6ff', pink: '#ffb3c7', mint: '#a8f0d8', lavender: '#c9b6ff', sky: '#9fd8ff', coral: '#ff9f80', lemon: '#fff07a', rainbow: '#ff8a8a' };
 const SHOP = [
   { cat: 'hand', k: 'human', name: '사람 손', price: 0 },
-  { cat: 'hand', k: 'retriever', name: '리트리버', price: 200 },
+  { cat: 'hand', k: 'retriever', name: '찹츄', price: 200 },
   { cat: 'hand', k: 'shiba', name: '시바', price: 200 },
   { cat: 'hand', k: 'cheese', name: '치즈냥이', price: 200 },
   { cat: 'led', k: 'gold', name: '웜 골드', price: 0 },
@@ -677,10 +696,11 @@ const ls = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch (e) { 
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 let beans = +ls('aaJangin.beans', '0') || 0;
 let owned = new Set(JSON.parse(ls('aaJangin.owned', '[]')).concat(['hand:human', 'led:gold']));
-if (handSkin !== 'human') owned.add('hand:' + handSkin); // 상점 전 고른 손은 보유로 인정
+if (handSkin !== 'human' && ls('aaJangin.owned', null) === null) owned.add('hand:' + handSkin); // 상점 전 고른 손은 보유로 인정 (지갑이 처음 생길 때만)
+if (!owned.has('hand:' + handSkin)) setHandSkin('human');
 let ledSkin = ls('aaJangin.led', 'gold'); if (!LEDS[ledSkin]) ledSkin = 'gold';
 let ledAnim = false;
-function setLed(k) { ledSkin = k; ledAnim = k === 'rainbow'; lsSet('aaJangin.led', k); const c = new THREE.Color(LEDS[k]); ledLight?.color.copy(c); ledStripMat?.color.copy(c);
+function setLed(k) { ledSkin = k; ledAnim = k === 'rainbow'; const c = new THREE.Color(LEDS[k]); ledLight?.color.copy(c); ledStripMat?.color.copy(c);
   if (ledLight) ledLight.intensity = k === 'gold' ? 0.5 : 0.8; }
 const saveWallet = () => { lsSet('aaJangin.beans', String(beans)); lsSet('aaJangin.owned', JSON.stringify([...owned])); };
 saveWallet();
@@ -704,6 +724,7 @@ function initAudio() {
   if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); master = AC.createGain(); master.connect(AC.destination); } catch (e) {} }
   if (master) master.gain.value = muted ? 0 : 1;
   if (AC && !muted && !document.hidden) AC.resume?.();
+  startBgm();
 }
 let muted = false; try { muted = localStorage.getItem('aaJangin.mute') === '1'; } catch (e) {}
 // 백그라운드로 가면 소리 즉시 멈춤, 돌아오면 다시
@@ -724,6 +745,47 @@ function noise(d, vol = 0.15, freq = 2000) {
   s.buffer = buf; f.type = 'lowpass'; f.frequency.value = freq; g.gain.value = vol;
   s.connect(f).connect(g).connect(master); s.start();
 }
+// ===== 배경 음악: 직접 만든 곡을 코드로 연주 (음원 파일·저작권 없음). 느긋한 카페풍, 16마디 반복 =====
+const BGM_BEAT = 60 / 96;
+// [베이스, 화음 4음] (MIDI 번호), 한 마디씩
+const BGM_CH = { C: [36, 64, 67, 71, 74], Am: [33, 60, 64, 67, 71], Dm: [38, 60, 65, 69, 72], G: [31, 59, 65, 69, 74], Em: [40, 62, 67, 71, 74], F: [41, 60, 64, 69, 72] };
+const BGM_BARS = ['C', 'Am', 'Dm', 'G', 'C', 'Am', 'F', 'G', 'F', 'Em', 'Dm', 'C', 'F', 'Em', 'Dm', 'G'];
+// 멜로디: 마디마다 [박, 음, 길이(박)]
+const BGM_MEL = [
+  [[0, 79, 1], [1.5, 76, 0.5], [2, 74, 1.5]], [[0.5, 72, 0.5], [1, 74, 0.5], [1.5, 76, 2]], [[0, 77, 1], [1.5, 76, 0.5], [2, 74, 1], [3, 72, 1]], [[0.5, 71, 0.5], [1, 74, 2.5]],
+  [[0, 79, 1], [1.5, 76, 0.5], [2, 74, 1.5]], [[0.5, 72, 0.5], [1, 76, 0.5], [1.5, 79, 2]], [[0, 81, 1], [1.5, 79, 0.5], [2, 76, 1], [3, 72, 1]], [[0, 74, 3]],
+  [[0.5, 69, 0.5], [1, 72, 0.5], [1.5, 76, 2]], [[0.5, 67, 0.5], [1, 71, 0.5], [1.5, 74, 2]], [[0, 77, 0.5], [0.5, 76, 0.5], [1.5, 74, 1], [3, 69, 1]], [[0, 72, 3]],
+  [[0.5, 69, 0.5], [1, 72, 0.5], [1.5, 76, 2]], [[0.5, 79, 0.5], [1, 76, 0.5], [1.5, 74, 2]], [[0, 72, 1], [1.5, 74, 0.5], [2, 77, 1.5]], [[0, 76, 1], [1.5, 74, 0.5], [2, 71, 2]],
+];
+let bgmBus, bgmTimer, bgmNext = 0, bgmBar = 0, bgmHat;
+function bgmNote(t, midi, beats, vol, type) {
+  const o = AC.createOscillator(), g = AC.createGain(), d = beats * BGM_BEAT + 0.25;
+  o.type = type; o.frequency.value = 440 * 2 ** ((midi - 69) / 12);
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0005, t + d);
+  o.connect(g).connect(bgmBus); o.start(t); o.stop(t + d + 0.02);
+}
+function bgmTap(t, vol) { const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = bgmHat; g.gain.value = vol; s.connect(g).connect(bgmBus); s.start(t); }
+function bgmTick() { // 0.25초마다 앞으로 1초 안에 시작할 마디를 예약. 소리가 꺼져 AC가 멈추면 시간도 멈춤
+  if (AC.state !== 'running') return;
+  if (bgmNext < AC.currentTime) bgmNext = AC.currentTime + 0.1;
+  while (bgmNext < AC.currentTime + 1) {
+    const t0 = bgmNext, at = b => t0 + b * BGM_BEAT, [bass, ...ch] = BGM_CH[BGM_BARS[bgmBar]];
+    bgmNote(at(0), bass, 1.4, 0.16, 'triangle'); bgmNote(at(1.5), bass + 7, 0.5, 0.09, 'triangle'); bgmNote(at(2), bass, 1.5, 0.14, 'triangle');
+    [0, 1.5, 3].forEach(b => ch.forEach((n, i) => bgmNote(at(b) + i * 0.008, n, b ? 0.6 : 1.1, 0.026, 'sine')));
+    BGM_MEL[bgmBar].forEach(([b, n, l]) => { bgmNote(at(b), n, l, 0.07, 'sine'); bgmNote(at(b), n + 12, l * 0.4, 0.012, 'sine'); });
+    [0, 1, 2, 3].forEach(b => { bgmTap(at(b + 0.5), 0.05); if (b % 2) bgmTap(at(b), 0.08); });
+    bgmBar = (bgmBar + 1) % BGM_BARS.length; bgmNext += 4 * BGM_BEAT;
+  }
+}
+function startBgm() {
+  if (!AC || bgmTimer) return;
+  bgmBus = AC.createGain(); bgmBus.gain.value = 0.9; bgmBus.connect(master); // 효과음보다 작게
+  const n = Math.floor(AC.sampleRate * 0.04), d = (bgmHat = AC.createBuffer(1, n, AC.sampleRate)).getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 3;
+  bgmTimer = setInterval(bgmTick, 250);
+}
+// 브라우저는 첫 터치 전에는 소리를 못 냄 → 첫 터치 때 시작 (메뉴에서도 나옴)
+addEventListener('pointerup', () => initAudio(), { once: true });
 const SFX = {
   beep: () => tone(880, 0.4, 'square', 0.07),
   err: () => tone(220, 0.15, 'square', 0.06),
@@ -1770,7 +1832,8 @@ function showMenu() {
 $('startTimed').onclick = () => startGame('timed');
 $('startThree').onclick = () => startGame('three');
 $('startPractice').onclick = () => startGame('practice');
-const showHelp = on => { $('ovHelp').classList.toggle('hidden', !on); $('ovStart').classList.toggle('hidden', on); };
+const showHelp = on => { $('ovHelp').classList.toggle('hidden', !on); if (phase !== 'play') $('ovStart').classList.toggle('hidden', on); };
+$('pauseHelpBtn').onclick = () => showHelp(true);
 $('helpBtn').onclick = () => showHelp(true);
 $('helpClose').onclick = () => showHelp(false);
 const updSound = () => document.querySelectorAll('.soundSw').forEach(b => {
@@ -1786,8 +1849,33 @@ const SWATCH = { human: '#f5c9a6', retriever: '#f2d39b', shiba: '#e8913f', chees
 let shopCat = 'hand', shopSel = null;
 const equipped = cat => cat === 'hand' ? handSkin : ledSkin;
 const updBeans = () => { $('beanNum').textContent = beans.toLocaleString(); $('shopBeans').textContent = beans.toLocaleString(); };
-function preview(it) { if (it.cat === 'hand') { if (handSkin !== it.k) { const keep = handSkin; setHandSkin(it.k); handSkin = keep; } } else { const keep = ledSkin; setLed(it.k); ledSkin = keep; } }
-function restore() { setHandSkin(handSkin); setLed(ledSkin); lsSet('aaJangin.hand', handSkin); lsSet('aaJangin.led', ledSkin); }
+function preview(it) { if (it.cat === 'hand') showHandPv(it.k); else { const keep = ledSkin; setLed(it.k); ledSkin = keep; } }
+function restore() { showHandPv(null); setLed(ledSkin); }
+// 손 미리보기: 시트 위 빈 화면 가운데에 고른 손을 크게 세워 보여 줌 (게임 장면 위에 따로 그림)
+const pvScene = new THREE.Scene(), pvCam = new THREE.PerspectiveCamera(21, 1, 0.1, 5), pvHold = new THREE.Group();
+pvScene.add(new THREE.AmbientLight('#ffffff', 2.2)); { const d = new THREE.DirectionalLight('#ffffff', 1.4); d.position.set(-0.6, 1, 2); pvScene.add(d); }
+pvScene.add(pvHold); pvCam.position.set(0, 0.005, 0.95);
+let pvKey = null, pvT = 0;
+function showHandPv(k) {
+  if (k === pvKey) return;
+  pvKey = k; pvT = 0;
+  pvHold.traverse(o => { if (o.isMesh) o.material.dispose(); }); pvHold.clear();
+  if (!k) return;
+  const m = k === 'human' ? makeHuman(-1).g : makePaw(k);
+  m.rotation.x = Math.PI / 2; pvHold.add(m); // 손끝이 위, 손등이 앞
+}
+function drawHandPv(dt) {
+  if (!pvKey) return;
+  pvT += dt;
+  const W = innerWidth, H = innerHeight, bottom = H - document.querySelector('#ovShop .sheet').getBoundingClientRect().top, h = H - bottom;
+  if (h < 40) return;
+  const pop = 1 + 0.22 * Math.exp(-5 * pvT) * Math.cos(13 * pvT); // 고르면 말랑하게 튀어나옴
+  pvHold.scale.set(2 - pop, pop, 1); pvHold.rotation.set(0, Math.sin(pvT * 1.3) * 0.3, Math.sin(pvT * 2) * 0.09);
+  pvCam.aspect = W / h; pvCam.updateProjectionMatrix();
+  renderer.setViewport(0, bottom, W, h); renderer.setScissor(0, bottom, W, h); renderer.setScissorTest(true);
+  renderer.autoClear = false; renderer.clearDepth(); renderer.render(pvScene, pvCam); renderer.autoClear = true;
+  renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H);
+}
 function renderShop() {
   document.querySelectorAll('#ovShop .tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.cat === shopCat)));
   const extra = shopCat === 'gacha' || shopCat === 'book' || shopCat === 'mission';
@@ -1796,6 +1884,7 @@ function renderShop() {
   if (extra) { (shopCat === 'gacha' ? renderGacha : shopCat === 'book' ? renderBook : renderMission)(); updBeans(); return; }
   const list = SHOP.filter(it => it.cat === shopCat && (it.price != null || owned.has(it.cat + ':' + it.k)));
   if (!shopSel || shopSel.cat !== shopCat) shopSel = list.find(it => it.k === equipped(shopCat));
+  preview(shopSel);
   $('shopItems').innerHTML = list.map(it => { const id = it.cat + ':' + it.k, st = equipped(it.cat) === it.k ? '사용 중' : owned.has(id) ? '보유' : BEAN_SVG + it.price; const sw = SWATCH[it.k];
     return `<button class="item" data-k="${it.k}" aria-pressed="${it === shopSel}"><span class="sw" style="background:${sw}"></span><span class="nm">${it.name}</span><span class="st">${st}</span></button>`; }).join('');
   $('shopItems').querySelectorAll('.item').forEach(b => b.onclick = () => { shopSel = list.find(it => it.k === b.dataset.k); preview(shopSel); SFX.click?.(); renderShop(); });
@@ -1810,7 +1899,7 @@ function renderShop() {
 }
 // ===== 보상형 광고 (토스에서만: main.js가 window.__rewardAd 제공, 광고 ID 없으면 버튼 숨김) =====
 const adOn = () => typeof window.__rewardAd === 'function';
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].join('-'); }; // 기기 시간 자정 기준
 const adLeft = () => { const [d, n] = (ls('aaJangin.adDay', '') || '|0').split('|'); return d === today() ? 3 - +n : 3; };
 const adUse = () => lsSet('aaJangin.adDay', today() + '|' + (4 - adLeft()));
 let lastGain = 0;
@@ -1847,7 +1936,7 @@ function renderGacha() {
     <div><button class="btn btn-primary" id="pullBtn" ${can ? '' : 'disabled'}>${BEAN_SVG}&nbsp;${GACHA_COST} 뽑기</button>
     <p class="odds">꽝 35% · 원두 20 30% · 원두 60 15% · 원두 200 3% · 꾸미기 17%<br>꾸미기는 뽑기 전용 조명 포함, 무지개는 아주 드물어요. 가진 것이 나오면 원두 40</p></div></div>`;
   $('pullBtn').onclick = () => { if (beans < GACHA_COST) return; beans -= GACHA_COST; lastPull = pull(); saveWallet(); lastPull.win ? SFX.ding?.() : SFX.click?.();
-    if (lastPull.isNew) preview(lastPull.it); renderShop(); };
+    restore(); if (lastPull.isNew) preview(lastPull.it); renderShop(); };
 }
 function renderBook() {
   const n = COLLECT.filter(it => owned.has(it.cat + ':' + it.k)).length;
@@ -1882,7 +1971,7 @@ function renderMission() {
 $('shopBuy').onclick = () => {
   const it = shopSel, id = it.cat + ':' + it.k;
   if (!owned.has(id)) { if (beans < it.price) return; beans -= it.price; owned.add(id); SFX.ding?.(); }
-  if (it.cat === 'hand') setHandSkin(it.k); else setLed(it.k);
+  if (it.cat === 'hand') { setHandSkin(it.k); lsSet('aaJangin.hand', it.k); } else { setLed(it.k); lsSet('aaJangin.led', it.k); }
   saveWallet(); renderShop();
 };
 const openShop = on => { $('ovShop').classList.toggle('hidden', !on); $('ovStart').classList.toggle('hidden', on); if (on) { shopSel = null; renderShop(); } else { restore(); updBeans(); } };
@@ -1910,6 +1999,7 @@ $('menuBtn').onclick = showMenu;
 addEventListener('keydown', e => {
   if (e.code !== 'Escape') return;
   if (!$('ovHelp').classList.contains('hidden')) showHelp(false);
+  else if (!$('ovShop').classList.contains('hidden')) openShop(false);
   else if (phase === 'play') pauseGame(!paused);
 });
 showMenu();
@@ -1930,6 +2020,7 @@ renderer.setAnimationLoop(now => {
   if (ledAnim && ledLight) { ledLight.color.setHSL((now / 4000) % 1, 0.8, 0.7); ledStripMat.color.copy(ledLight.color); } // 무지개 조명
   hud();
   renderer.render(scene, camera);
+  drawHandPv(dt);
 });
 
 // 디버그용 (콘솔/테스트)

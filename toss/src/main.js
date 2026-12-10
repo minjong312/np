@@ -45,6 +45,7 @@ safe(() => graniteEvent.addEventListener('backEvent', { onEvent: () => {
   const g = window.__game, help = document.getElementById('ovHelp');
   if (!ov.classList.contains('hidden')) showExit(false);
   else if (help && !help.classList.contains('hidden')) document.getElementById('helpClose').click();
+  else if (!document.getElementById('ovShop').classList.contains('hidden')) document.getElementById('shopClose').click();
   else if (g && g.phase === 'play') g.pauseGame(!g.paused);
   else showExit(true);
 } }));
