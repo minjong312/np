@@ -1,5 +1,5 @@
 // 웹 버전 ../index.html → 토스용 index.html + src/game.js 생성 (게임 코드는 한 곳에서만 고침)
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 let html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
 const cut = (re, what) => { if (!re.test(html)) throw new Error('못 찾음: ' + what); html = html.replace(re, ''); };
 cut(/<meta name="apple-mobile-web-app-capable"[^>]*>\n/, 'apple meta');
@@ -16,4 +16,7 @@ html = html.replace(m[0], '<script type="module" src="/src/main.js"></script>');
 // 토스 표시는 맨 앞에서 (CSS가 바로 적용되게)
 html = html.replace('<script>', '<script>document.documentElement.classList.add(\'toss\');</script>\n<script>');
 writeFileSync(new URL('../index.html', import.meta.url), html);
+// 배경 음악: public/에 두면 vite가 그대로 dist로 복사
+mkdirSync(new URL('../public/', import.meta.url), { recursive: true });
+copyFileSync(new URL('../../bgm.m4a', import.meta.url), new URL('../public/bgm.m4a', import.meta.url));
 console.log('prepare: index.html, src/game.js 생성');

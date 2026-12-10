@@ -3,3 +3,4 @@ dist
 *.ait
 index.html
 src/game.js
+public/bgm.m4a

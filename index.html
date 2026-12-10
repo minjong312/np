@@ -745,44 +745,19 @@ function noise(d, vol = 0.15, freq = 2000) {
   s.buffer = buf; f.type = 'lowpass'; f.frequency.value = freq; g.gain.value = vol;
   s.connect(f).connect(g).connect(master); s.start();
 }
-// ===== 배경 음악: 직접 만든 곡을 코드로 연주 (음원 파일·저작권 없음). 느긋한 카페풍, 16마디 반복 =====
-const BGM_BEAT = 60 / 96;
-// [베이스, 화음 4음] (MIDI 번호), 한 마디씩
-const BGM_CH = { C: [36, 64, 67, 71, 74], Am: [33, 60, 64, 67, 71], Dm: [38, 60, 65, 69, 72], G: [31, 59, 65, 69, 74], Em: [40, 62, 67, 71, 74], F: [41, 60, 64, 69, 72] };
-const BGM_BARS = ['C', 'Am', 'Dm', 'G', 'C', 'Am', 'F', 'G', 'F', 'Em', 'Dm', 'C', 'F', 'Em', 'Dm', 'G'];
-// 멜로디: 마디마다 [박, 음, 길이(박)]
-const BGM_MEL = [
-  [[0, 79, 1], [1.5, 76, 0.5], [2, 74, 1.5]], [[0.5, 72, 0.5], [1, 74, 0.5], [1.5, 76, 2]], [[0, 77, 1], [1.5, 76, 0.5], [2, 74, 1], [3, 72, 1]], [[0.5, 71, 0.5], [1, 74, 2.5]],
-  [[0, 79, 1], [1.5, 76, 0.5], [2, 74, 1.5]], [[0.5, 72, 0.5], [1, 76, 0.5], [1.5, 79, 2]], [[0, 81, 1], [1.5, 79, 0.5], [2, 76, 1], [3, 72, 1]], [[0, 74, 3]],
-  [[0.5, 69, 0.5], [1, 72, 0.5], [1.5, 76, 2]], [[0.5, 67, 0.5], [1, 71, 0.5], [1.5, 74, 2]], [[0, 77, 0.5], [0.5, 76, 0.5], [1.5, 74, 1], [3, 69, 1]], [[0, 72, 3]],
-  [[0.5, 69, 0.5], [1, 72, 0.5], [1.5, 76, 2]], [[0.5, 79, 0.5], [1, 76, 0.5], [1.5, 74, 2]], [[0, 72, 1], [1.5, 74, 0.5], [2, 77, 1.5]], [[0, 76, 1], [1.5, 74, 0.5], [2, 71, 2]],
-];
-let bgmBus, bgmTimer, bgmNext = 0, bgmBar = 0, bgmHat;
-function bgmNote(t, midi, beats, vol, type) {
-  const o = AC.createOscillator(), g = AC.createGain(), d = beats * BGM_BEAT + 0.25;
-  o.type = type; o.frequency.value = 440 * 2 ** ((midi - 69) / 12);
-  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0005, t + d);
-  o.connect(g).connect(bgmBus); o.start(t); o.stop(t + d + 0.02);
-}
-function bgmTap(t, vol) { const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = bgmHat; g.gain.value = vol; s.connect(g).connect(bgmBus); s.start(t); }
-function bgmTick() { // 0.25초마다 앞으로 1초 안에 시작할 마디를 예약. 소리가 꺼져 AC가 멈추면 시간도 멈춤
-  if (AC.state !== 'running') return;
-  if (bgmNext < AC.currentTime) bgmNext = AC.currentTime + 0.1;
-  while (bgmNext < AC.currentTime + 1) {
-    const t0 = bgmNext, at = b => t0 + b * BGM_BEAT, [bass, ...ch] = BGM_CH[BGM_BARS[bgmBar]];
-    bgmNote(at(0), bass, 1.4, 0.16, 'triangle'); bgmNote(at(1.5), bass + 7, 0.5, 0.09, 'triangle'); bgmNote(at(2), bass, 1.5, 0.14, 'triangle');
-    [0, 1.5, 3].forEach(b => ch.forEach((n, i) => bgmNote(at(b) + i * 0.008, n, b ? 0.6 : 1.1, 0.026, 'sine')));
-    BGM_MEL[bgmBar].forEach(([b, n, l]) => { bgmNote(at(b), n, l, 0.07, 'sine'); bgmNote(at(b), n + 12, l * 0.4, 0.012, 'sine'); });
-    [0, 1, 2, 3].forEach(b => { bgmTap(at(b + 0.5), 0.05); if (b % 2) bgmTap(at(b), 0.08); });
-    bgmBar = (bgmBar + 1) % BGM_BARS.length; bgmNext += 4 * BGM_BEAT;
-  }
-}
-function startBgm() {
-  if (!AC || bgmTimer) return;
-  bgmBus = AC.createGain(); bgmBus.gain.value = 0.9; bgmBus.connect(master); // 효과음보다 작게
-  const n = Math.floor(AC.sampleRate * 0.04), d = (bgmHat = AC.createBuffer(1, n, AC.sampleRate)).getChannelData(0);
-  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 3;
-  bgmTimer = setInterval(bgmTick, 250);
+// ===== 배경 음악: 직접 만든 전자음 곡 (mockups/bgm/render.mjs의 A, 150 BPM). 파일 끝에 앞 0.5초를 겹쳐 둬서 0.1초~+51.2초 구간을 끊김 없이 반복 =====
+const BGM_LEN = 51.2, BGM_VOL = 0.19;
+const bgmLoad = () => fetch('bgm.m4a').then(r => { if (!r.ok) throw new Error('bgm ' + r.status); return r.arrayBuffer(); }).catch(() => null);
+let bgmData = bgmLoad(), bgmOn = false;
+async function startBgm() {
+  if (!AC || bgmOn) return;
+  bgmOn = true;
+  try {
+    const data = await bgmData; if (!data) throw new Error('bgm');
+    const s = AC.createBufferSource(), g = AC.createGain();
+    s.buffer = await AC.decodeAudioData(data); s.loop = true; s.loopStart = 0.1; s.loopEnd = 0.1 + BGM_LEN;
+    g.gain.value = BGM_VOL; s.connect(g).connect(master); s.start();
+  } catch (e) { bgmOn = false; bgmData = bgmLoad(); } // 못 불러오면 음악 없이 진행, 다음에 다시 시도
 }
 // 브라우저는 첫 터치 전에는 소리를 못 냄 → 첫 터치 때 시작 (메뉴에서도 나옴)
 addEventListener('pointerup', () => initAudio(), { once: true });
